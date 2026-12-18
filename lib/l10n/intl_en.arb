@@ -25,5 +25,314 @@
   "themePaletteTeal": "Teal",
   "themePaletteOcean": "Ocean",
   "themePaletteMocha": "Mocha",
-  "themePaletteSlate": "Slate"
+  "themePaletteSlate": "Slate",
+  "themePaletteSky": "Sky",
+  "themePaletteCyan": "Cyan",
+  "themePaletteForest": "Forest",
+  "themePaletteOlive": "Olive",
+  "themePaletteLime": "Lime",
+  "themePaletteAmber": "Amber",
+  "themePaletteCrimson": "Crimson",
+  "themePalettePink": "Pink",
+  "themePaletteMagenta": "Magenta",
+  "themePalettePurple": "Purple",
+  "themePaletteSand": "Sand",
+  "themePaletteCharcoal": "Charcoal",
+  "navMain": "Main",
+  "navQuran": "Quran",
+  "navSetting": "Settings",
+  "appName": "Halaqa",
+  "appTagline": "Quran recitation & study companion",
+  "settingsTitle": "Settings",
+  "settingsSubtitle": "Customize appearance, typography, and language",
+  "settingsAppearanceSection": "Appearance",
+  "settingsTypographySection": "Typography & Language",
+  "settingsAboutSection": "About",
+  "settingsVersionLabel": "Version",
+  "quranSearchHint": "Search surah by name or number...",
+  "quranFilterAll": "All (114)",
+  "quranFilterMakki": "Makki (89)",
+  "quranFilterMadani": "Madani (25)",
+  "quranMakki": "Makki",
+  "quranMadani": "Madani",
+  "quranAyahsCount": "{count} ayahs",
+  "quranPageLabel": "Page {page}",
+  "quranJuzLabel": "Juz {juz}",
+  "quranNoResults": "No matching surah found",
+  "quranTabSurahs": "Surahs",
+  "quranTabJuz": "Juz",
+  "quranTabQuarters": "Quarters",
+  "quranHizbLabel": "Hizb {hizb}",
+  "quranQuarter1": "1/4 Hizb {hizb}",
+  "quranQuarter2": "1/2 Hizb {hizb}",
+  "quranQuarter3": "3/4 Hizb {hizb}",
+  "surahName": "Surah {name}",
+  "@surahName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ayahNumber": "Ayah {number}",
+  "@ayahNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "tafsir": "Tafsir",
+  "copyAyah": "Copy Ayah",
+  "back":"back",
+  "addToFavorites": "Add to Favorites",
+  "recitation": "recitation",
+  "pauseHoldSettings": "Pause (hold for settings)",
+  "resumeHoldSettings": "Resume (hold for settings)",
+  "playRecitation": "Play Recitation",
+  "selectReciter": "Select Reciter",
+  "stopRecitation": "Stop Recitation",
+  "tafsirAndTranslation": "Tafsir & Translation",
+  "tadabburAndAction": "Tadabbur & Action",
+  "arabicTafsir": "Arabic Tafsir",
+  "englishTafsir": "English Tafsir",
+  "englishTranslation": "English Translation",
+  "arabicTafsirTab": "Tafsir",
+  "translationTab": "Translation",
+  "englishTafsirTab": "EN Tafsir",
+  "previousAyah": "Previous Ayah",
+  "nextAyah": "Next Ayah",
+  "playAyah": "Play Ayah",
+  "copyAction": "Copy",
+  "copiedMessage": "Copied",
+  "tadabburPageTitle": "Tadabbur & Action • Page {page}",
+  "@tadabburPageTitle": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "tadabburTabStops": "Stops",
+  "tadabburTabGuidance": "Guidance",
+  "tadabburTabWorks": "Works",
+  "tadabburTabMeanings": "Meanings",
+  "tadabburAyahOnly": "Ayah {ayah} Only",
+  "@tadabburAyahOnly": {
+    "placeholders": {
+      "ayah": {
+        "type": "int"
+      }
+    }
+  },
+  "tadabburFullPage": "Full Page Tadabbur",
+  "tadabburEmptySection": "No tadabbur entries in this section",
+  "playbackSettingsTitle": "Recitation Playback",
+  "playbackSettingsSubtitle": "Choose reciter, range or custom values",
+  "stopAction": "Stop",
+  "recitationRange": "Recitation Range",
+  "presetAyah": "Ayah",
+  "presetPage": "Page",
+  "presetSurah": "Surah",
+  "rangeFrom": "From",
+  "rangeTo": "To",
+  "verseRepeat": "Verse Repeat",
+  "rangeRepeat": "Range Repeat",
+  "pauseBetweenAyahs": "Pause Between Ayahs",
+  "sleepTimer": "Sleep Timer",
+  "noneOption": "None",
+  "offOption": "Off",
+  "startRecitationNow": "Start Recitation",
+  "customValue": "Custom value",
+  "exampleHint": "e.g. {example}",
+  "@exampleHint": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelAction": "Cancel",
+  "applyAction": "Apply",
+  "goAction": "Go",
+  "searchSurahHint": "Search surah...",
+  "selectAyahTitle": "Select Ayah",
+  "enterAyahRangeHint": "Enter ayah ({min} - {max})",
+  "@enterAyahRangeHint": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "pauseSecondsTitle": "Pause (seconds)",
+  "sleepTimerMinTitle": "Sleep Timer (min)",
+  "goToPageTitle": "Go to page",
+  "mushafAndAudioSection": "Mushaf & Audio",
+  "tajweedColoringTitle": "Tajweed Coloring",
+  "tajweedColoringSubtitle": "Highlight Quran verses with Tajweed colors",
+  "manageAudioDownloadsTitle": "Manage Audio Downloads",
+  "audioDownloadsSubtitle": "Download surahs or full Quran for offline listening",
+  "downloadingProgress": "Downloading: {name} ({percent}%)",
+  "@downloadingProgress": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "pausedReciter": "Paused: {name}",
+  "@pausedReciter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pauseAction": "Pause",
+  "resumeAction": "Resume",
+  "recitationAudioDownloadsTitle": "Recitation Audio Downloads",
+  "searchReciterHint": "Search reciter...",
+  "reciterAyahsProgress": "{type} • {downloaded} / {total} ayahs",
+  "@reciterAyahsProgress": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "downloaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadFullQuran": "Download Full Quran",
+  "deleteAllAction": "Delete All",
+  "deleteAction": "Delete",
+  "downloadSurahAction": "Download Surah",
+  "confirmDeleteTitle": "Confirm Delete",
+  "confirmDeleteAllReciter": "Delete all downloaded audio for this reciter?",
+  "ayahProgressCount": "{downloaded} / {total} ayahs",
+  "@ayahProgressCount": {
+    "placeholders": {
+      "downloaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "notesTitle": "Bookmarks",
+  "addNoteAction": "Add Bookmark",
+  "viewEditNoteAction": "View / Edit Bookmark",
+  "noteContentHint": "Write a note for this bookmark (optional)...",
+  "noteHighlightColor": "Highlight Color",
+  "saveNoteAction": "Save Bookmark",
+  "updateNoteAction": "Update Bookmark",
+  "noteSavedMessage": "Bookmark saved",
+  "noteUpdatedMessage": "Bookmark updated",
+  "noteDeletedMessage": "Bookmark deleted",
+  "noNotesYet": "No bookmarks added yet",
+  "noNotesSubtitle": "Long-press any ayah while reading to add a bookmark",
+  "confirmDeleteAllNotes": "Delete all saved bookmarks?",
+  "openInMushaf": "Open in Mushaf",
+  "quranKareemTitle": "Holy Quran",
+  "searchAyahTitle": "Search Ayah",
+  "searchAyahHint": "Search by ayah text or translation...",
+  "voiceSearchAction": "Voice Search",
+  "voiceSearchListening": "Listening... Recite any ayah",
+  "voiceSearchPreparing": "Preparing voice search model...",
+  "voiceSearchError": "Could not recognize recitation or microphone unavailable",
+  "searchResultsCount": "{count} results",
+  "@searchResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noSearchResults": "No matching ayahs found",
+  "startTypingToSearch": "Type any word from the Quran or tap the mic to search by voice",
+  "hideWordsAction": "Hide Words",
+  "showWordsAction": "Show Words",
+  "tajweedCheckEnabled": "Tajweed On",
+  "tajweedCheckDisabled": "Tajweed Off",
+  "tasmeePreparing": "Preparing Tasmee...",
+  "tasmeeListening": "Recite now...",
+  "tasmeeConfigTitle": "Tasmee Setup",
+  "tasmeeConfigSubtitle": "Select the range and recitation mode",
+  "startTasmeeNow": "Start Tasmee",
+  "hideWordsSubtitle": "Hide words until you recite them",
+  "tajweedCheckSubtitle": "Verify Madd, Ghunnah, Qalqalah & Tashkeel",
+  "tasmeeReportTitle": "Tasmee Report",
+  "tasmeeAccuracy": "Accuracy",
+  "tasmeeDuration": "Duration",
+  "tasmeeCorrectWords": "Correct",
+  "tasmeeTajweedWarnings": "Tajweed",
+  "tasmeeMissedWords": "Missed",
+  "tasmeeMistakesSection": "Observations",
+  "tasmeeNoMistakes": "Excellent! No mistakes recorded in this session.",
+  "tasmeeSkippedWordLabel": "Skipped / Unmatched",
+  "tasmeeRetryAction": "Recite Again",
+  "closeAction": "Close",
+  "savedErrorsTab": "Saved Errors",
+  "wordErrorDialogTitle": "Word Observation",
+  "saveErrorAction": "Save Error",
+  "saveAllErrorsAction": "Save All Errors",
+  "errorSavedMessage": "Error saved",
+  "allErrorsSavedMessage": "All errors saved",
+  "errorDeletedMessage": "Error removed",
+  "noSavedErrorsYet": "No saved errors yet",
+  "noSavedErrorsSubtitle": "Tap any highlighted word during Tasmee or save from the report",
+  "confirmDeleteAllErrors": "Delete all saved errors?",
+  "yourRecitationLabel": "Your Recitation",
+  "correctPronunciationLabel": "Correct Pronunciation",
+  "errorDetailsLabel": "Error Details",
+  "notRecitedLabel": "Not recited",
+  "skippedWordDetails": "This word was skipped or not clearly recognized during recitation.",
+  "meetingHubTitle": "Quran Meetings",
+  "meetingHubSubtitle": "Start an instant session or join with a short link",
+  "createMeetingAction": "New Meeting",
+  "joinMeetingAction": "Join Meeting",
+  "meetingNameLabel": "Meeting Name",
+  "meetingNameHint": "e.g. Fajr Halaqa",
+  "meetingLinkOrCodeHint": "Paste short link or code (e.g. HLQ-...)",
+  "shortLinkCopied": "Short meeting link copied",
+  "invalidMeetingLink": "Enter a valid meeting link or code",
+  "meetingHistoryTab": "History",
+  "meetingScheduleTab": "Schedule",
+  "noMeetingHistory": "No meetings yet",
+  "noMeetingHistorySubtitle": "Meetings you create or join will appear here",
+  "noScheduledMeetings": "No scheduled meetings",
+  "noScheduledMeetingsSubtitle": "Add a weekly, monthly, or yearly schedule",
+  "addScheduleAction": "Add Schedule",
+  "rejoinAction": "Rejoin",
+  "startNowAction": "Start",
+  "copyLinkAction": "Copy Link",
+  "hostBadge": "Host",
+  "guestBadge": "Joined",
+  "recurrenceWeekly": "Weekly",
+  "recurrenceMonthly": "Monthly",
+  "recurrenceYearlyDates": "Specific Dates",
+  "pickTimeLabel": "Time",
+  "selectWeekdaysLabel": "Select weekdays",
+  "selectMonthDaysLabel": "Select days of month",
+  "selectYearDatesLabel": "Select dates in the year",
+  "addDateAction": "Add Date",
+  "enterDisplayNameHint": "Your name",
+  "joinRoomAction": "Join Now",
+  "micLabel": "Microphone",
+  "cameraLabel": "Camera",
+  "mushafTasmeeAction": "Mushaf & Tasmee",
+  "closeMushafAction": "Close Mushaf",
+  "saveScheduleAction": "Save Schedule",
+  "scheduleValidationError": "Please enter a name and select at least one day/date"
 }

@@ -50,3 +50,4 @@ app.*.map.json
 # Quran Lab SDK
 .opencode/skills/quranlab-sdk/quranlab-sdk.checked
 quranlab.json
+quranlab.desktop.json

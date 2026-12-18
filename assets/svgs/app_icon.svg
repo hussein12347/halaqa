@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#17382D"/>
+      <stop offset="100%" stop-color="#0B1B16"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2D47E"/>
+      <stop offset="50%" stop-color="#D7A844"/>
+      <stop offset="100%" stop-color="#B98524"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded app badge -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- Halaqa outer & inner geometric ring -->
+  <circle cx="64" cy="64" r="44" fill="none" stroke="url(#goldGrad)" stroke-width="2.2" stroke-opacity="0.32"/>
+  <circle cx="64" cy="64" r="38" fill="none" stroke="url(#goldGrad)" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity="0.45"/>
+
+  <!-- Top star/diamond accent -->
+  <path d="M64 16 L67.5 22.5 L74 26 L67.5 29.5 L64 36 L60.5 29.5 L54 26 L60.5 22.5 Z" fill="url(#goldGrad)"/>
+
+  <!-- Stylized open Mushaf (Quran) -->
+  <path d="M34 49 C34 45.5 36.8 43 40.2 43 L56.5 43 C60.6 43 64 46.4 64 50.5 L64 85 C64 81.8 60.8 79.5 57.2 79.5 L40.2 79.5 C36.8 79.5 34 77 34 73.5 Z"
+        fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M94 49 C94 45.5 91.2 43 87.8 43 L71.5 43 C67.4 43 64 46.4 64 50.5 L64 85 C64 81.8 67.2 79.5 70.8 79.5 L87.8 79.5 C91.2 79.5 94 77 94 73.5 Z"
+        fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Spine & subtle page lines -->
+  <line x1="64" y1="50" x2="64" y2="87" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="42" y1="55" x2="55" y2="55" stroke="url(#goldGrad)" stroke-width="2.8" stroke-linecap="round" stroke-opacity="0.85"/>
+  <line x1="42" y1="64" x2="55" y2="64" stroke="url(#goldGrad)" stroke-width="2.8" stroke-linecap="round" stroke-opacity="0.65"/>
+  <line x1="73" y1="55" x2="86" y2="55" stroke="url(#goldGrad)" stroke-width="2.8" stroke-linecap="round" stroke-opacity="0.85"/>
+  <line x1="73" y1="64" x2="86" y2="64" stroke="url(#goldGrad)" stroke-width="2.8" stroke-linecap="round" stroke-opacity="0.65"/>
+</svg>
+

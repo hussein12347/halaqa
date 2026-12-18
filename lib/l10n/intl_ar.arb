@@ -25,5 +25,314 @@
   "themePaletteTeal": "تركواز",
   "themePaletteOcean": "محيطي",
   "themePaletteMocha": "موكا",
-  "themePaletteSlate": "أردوازي"
+  "themePaletteSlate": "أردوازي",
+  "themePaletteSky": "سماوي فاتح",
+  "themePaletteCyan": "سماوي",
+  "themePaletteForest": "أخضر غابي",
+  "themePaletteOlive": "زيتوني",
+  "themePaletteLime": "ليموني",
+  "themePaletteAmber": "عنبري",
+  "themePaletteCrimson": "قرمزي",
+  "themePalettePink": "زهري",
+  "themePaletteMagenta": "أرجواني زاهي",
+  "themePalettePurple": "أرجواني",
+  "themePaletteSand": "رملي",
+  "themePaletteCharcoal": "فحمي",
+  "navMain": "الرئيسية",
+  "navQuran": "القرآن",
+  "navSetting": "الإعدادات",
+  "appName": "حلقة",
+  "appTagline": "رفيقك لتلاوة القرآن الكريم وتدارسه",
+  "settingsTitle": "الإعدادات",
+  "settingsSubtitle": "خصّص المظهر والخطوط واللغة بما يناسبك",
+  "settingsAppearanceSection": "المظهر",
+  "settingsTypographySection": "الخطوط واللغة",
+  "settingsAboutSection": "حول التطبيق",
+  "settingsVersionLabel": "الإصدار",
+  "quranSearchHint": "ابحث عن سورة بالاسم أو الرقم...",
+  "quranFilterAll": "الكل (١١٤)",
+  "quranFilterMakki": "مكية (٨٩)",
+  "quranFilterMadani": "مدنية (٢٥)",
+  "quranMakki": "مكية",
+  "quranMadani": "مدنية",
+  "quranAyahsCount": "{count} آيات",
+  "quranPageLabel": "صفحة {page}",
+  "quranJuzLabel": "الجزء {juz}",
+  "quranNoResults": "لم يتم العثور على سورة مطابقة",
+  "quranTabSurahs": "السور",
+  "quranTabJuz": "الأجزاء",
+  "quranTabQuarters": "الأرباع",
+  "quranHizbLabel": "الحزب {hizb}",
+  "quranQuarter1": "ربع الحزب {hizb}",
+  "quranQuarter2": "نصف الحزب {hizb}",
+  "quranQuarter3": "ثلاثة أرباع الحزب {hizb}",
+  "surahName": "سورة {name}",
+  "@surahName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ayahNumber": "الآية {number}",
+  "@ayahNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "tafsir": "التفسير",
+  "copyAyah": "نسخ الآية",
+  "back":"رجوع",
+  "addToFavorites": "إضافة إلى المفضلة",
+  "recitation": "تسميع",
+  "pauseHoldSettings": "إيقاف مؤقت (اضغط مطولاً للإعدادات)",
+  "resumeHoldSettings": "استئناف (اضغط مطولاً للإعدادات)",
+  "playRecitation": "تشغيل التلاوة",
+  "selectReciter": "اختر القارئ",
+  "stopRecitation": "إيقاف التلاوة",
+  "tafsirAndTranslation": "التفسير والترجمة",
+  "tadabburAndAction": "التدبر والعمل",
+  "arabicTafsir": "التفسير العربي",
+  "englishTafsir": "التفسير الإنجليزي",
+  "englishTranslation": "الترجمة الإنجليزية",
+  "arabicTafsirTab": "التفسير",
+  "translationTab": "الترجمة",
+  "englishTafsirTab": "تفسير EN",
+  "previousAyah": "الآية السابقة",
+  "nextAyah": "الآية التالية",
+  "playAyah": "تشغيل الآية",
+  "copyAction": "نسخ",
+  "copiedMessage": "تم النسخ",
+  "tadabburPageTitle": "التدبر والعمل • صفحة {page}",
+  "@tadabburPageTitle": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "tadabburTabStops": "وقفات",
+  "tadabburTabGuidance": "توجيهات",
+  "tadabburTabWorks": "أعمال",
+  "tadabburTabMeanings": "معاني",
+  "tadabburAyahOnly": "تأملات الآية {ayah}",
+  "@tadabburAyahOnly": {
+    "placeholders": {
+      "ayah": {
+        "type": "int"
+      }
+    }
+  },
+  "tadabburFullPage": "تأملات الصفحة كاملة",
+  "tadabburEmptySection": "لا توجد بيانات تدبر في هذا القسم",
+  "playbackSettingsTitle": "إعدادات تشغيل التلاوة",
+  "playbackSettingsSubtitle": "اختر القارئ والنطاق أو أدخل قيماً مخصصة",
+  "stopAction": "إيقاف",
+  "recitationRange": "نطاق التلاوة",
+  "presetAyah": "الآية",
+  "presetPage": "الصفحة",
+  "presetSurah": "السورة",
+  "rangeFrom": "من",
+  "rangeTo": "إلى",
+  "verseRepeat": "تكرار الآية",
+  "rangeRepeat": "تكرار المقطع",
+  "pauseBetweenAyahs": "الفاصل بين الآيات",
+  "sleepTimer": "مؤقت النوم",
+  "noneOption": "بدون",
+  "offOption": "إيقاف",
+  "startRecitationNow": "تشغيل التلاوة الآن",
+  "customValue": "قيمة مخصصة",
+  "exampleHint": "مثال: {example}",
+  "@exampleHint": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelAction": "إلغاء",
+  "applyAction": "تطبيق",
+  "goAction": "انتقال",
+  "searchSurahHint": "ابحث عن سورة...",
+  "selectAyahTitle": "اختر الآية",
+  "enterAyahRangeHint": "اكتب رقم الآية ({min} - {max})",
+  "@enterAyahRangeHint": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "pauseSecondsTitle": "الفاصل بالثواني",
+  "sleepTimerMinTitle": "مؤقت النوم (دقيقة)",
+  "goToPageTitle": "الانتقال إلى صفحة",
+  "mushafAndAudioSection": "المصحف والصوتيات",
+  "tajweedColoringTitle": "تفعيل ألوان التجويد",
+  "tajweedColoringSubtitle": "عرض آيات المصحف بألوان أحكام التجويد",
+  "manageAudioDownloadsTitle": "إدارة تنزيل التلاوات",
+  "audioDownloadsSubtitle": "تنزيل سور محددة أو القرآن كاملاً للاستماع بدون إنترنت",
+  "downloadingProgress": "جاري التنزيل: {name} ({percent}%)",
+  "@downloadingProgress": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "pausedReciter": "متوقف مؤقتاً: {name}",
+  "@pausedReciter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pauseAction": "إيقاف مؤقت",
+  "resumeAction": "استئناف",
+  "recitationAudioDownloadsTitle": "تنزيل صوت التلاوات",
+  "searchReciterHint": "ابحث عن قارئ...",
+  "reciterAyahsProgress": "{type} • {downloaded} / {total} آية",
+  "@reciterAyahsProgress": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "downloaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadFullQuran": "تنزيل القرآن كاملاً",
+  "deleteAllAction": "حذف الكل",
+  "deleteAction": "حذف",
+  "downloadSurahAction": "تنزيل السورة",
+  "confirmDeleteTitle": "تأكيد الحذف",
+  "confirmDeleteAllReciter": "حذف جميع تلاوات هذا القارئ؟",
+  "ayahProgressCount": "{downloaded} / {total} آية",
+  "@ayahProgressCount": {
+    "placeholders": {
+      "downloaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "notesTitle": "العلامات المرجعية",
+  "addNoteAction": "إضافة علامة مرجعية",
+  "viewEditNoteAction": "عرض / تعديل العلامة المرجعية",
+  "noteContentHint": "اكتب تعليقاً أو تذكيراً لهذه العلامة (اختياري)...",
+  "noteHighlightColor": "لون التمييز",
+  "saveNoteAction": "حفظ العلامة",
+  "updateNoteAction": "تحديث العلامة",
+  "noteSavedMessage": "تم حفظ العلامة المرجعية",
+  "noteUpdatedMessage": "تم تحديث العلامة المرجعية",
+  "noteDeletedMessage": "تم حذف العلامة المرجعية",
+  "noNotesYet": "لا توجد علامات مرجعية بعد",
+  "noNotesSubtitle": "اضغط مطولاً على أي آية أثناء القراءة لإضافة علامة مرجعية",
+  "confirmDeleteAllNotes": "حذف جميع العلامات المرجعية المحفوظة؟",
+  "openInMushaf": "فتح في المصحف",
+  "quranKareemTitle": "القرآن الكريم",
+  "searchAyahTitle": "البحث عن آية",
+  "searchAyahHint": "ابحث بنص الآية أو الترجمة...",
+  "voiceSearchAction": "البحث بالصوت",
+  "voiceSearchListening": "جاري الاستماع... اتلُ أي آية",
+  "voiceSearchPreparing": "جاري تجهيز نموذج البحث الصوتي...",
+  "voiceSearchError": "تعذر التعرف على التلاوة أو الوصول للميكروفون",
+  "searchResultsCount": "{count} نتيجة",
+  "@searchResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noSearchResults": "لم يتم العثور على آيات مطابقة",
+  "startTypingToSearch": "اكتب أي كلمة من القرآن أو اضغط على الميكروفون للبحث بالصوت",
+  "hideWordsAction": "إخفاء الكلمات",
+  "showWordsAction": "إظهار الكلمات",
+  "tajweedCheckEnabled": "التجويد مفعّل",
+  "tajweedCheckDisabled": "التجويد متوقف",
+  "tasmeePreparing": "جاري تجهيز التسميع...",
+  "tasmeeListening": "اتلُ الآن...",
+  "tasmeeConfigTitle": "إعدادات التسميع",
+  "tasmeeConfigSubtitle": "اختر ما تريد تسميعه وخيارات التسميع",
+  "startTasmeeNow": "ابدأ التسميع",
+  "hideWordsSubtitle": "إخفاء الكلمات حتى تقوم بتلاوتها",
+  "tajweedCheckSubtitle": "فحص المد والغنة والقلقلة والتشكيل",
+  "tasmeeReportTitle": "تقرير التسميع",
+  "tasmeeAccuracy": "الدقة",
+  "tasmeeDuration": "المدة",
+  "tasmeeCorrectWords": "صحيح",
+  "tasmeeTajweedWarnings": "تجويد",
+  "tasmeeMissedWords": "أخطاء",
+  "tasmeeMistakesSection": "الملاحظات المسجلة",
+  "tasmeeNoMistakes": "أحسنت! لم تُسجَّل أخطاء في هذه الجلسة.",
+  "tasmeeSkippedWordLabel": "كلمة متخطاة / غير مطابقة",
+  "tasmeeRetryAction": "إعادة التسميع",
+  "closeAction": "إغلاق",
+  "savedErrorsTab": "الأخطاء المحفوظة",
+  "wordErrorDialogTitle": "تفاصيل الخطأ",
+  "saveErrorAction": "حفظ الخطأ",
+  "saveAllErrorsAction": "حفظ كل الأخطاء",
+  "errorSavedMessage": "تم حفظ الخطأ",
+  "allErrorsSavedMessage": "تم حفظ جميع الأخطاء",
+  "errorDeletedMessage": "تم حذف الخطأ",
+  "noSavedErrorsYet": "لا توجد أخطاء محفوظة بعد",
+  "noSavedErrorsSubtitle": "اضغط على أي كلمة ملونة أثناء التسميع أو احفظها من التقرير",
+  "confirmDeleteAllErrors": "حذف جميع الأخطاء المحفوظة؟",
+  "yourRecitationLabel": "ما نطقته",
+  "correctPronunciationLabel": "النطق الصحيح",
+  "errorDetailsLabel": "تفاصيل الخطأ",
+  "notRecitedLabel": "لم تُنطق",
+  "skippedWordDetails": "تم تخطي هذه الكلمة أو لم يتم نطقها بوضوح أثناء التسميع.",
+  "meetingHubTitle": "لقاءات القرآن",
+  "meetingHubSubtitle": "أنشئ اجتماعاً فورياً أو انضم عبر الرابط المختصر",
+  "createMeetingAction": "إنشاء ميتنج",
+  "joinMeetingAction": "انضمام لميتنج",
+  "meetingNameLabel": "اسم الميتنج",
+  "meetingNameHint": "مثال: حلقة الفجر",
+  "meetingLinkOrCodeHint": "الصق الرابط المختصر أو الكود (مثل HLQ-...)",
+  "shortLinkCopied": "تم نسخ رابط الميتنج المختصر",
+  "invalidMeetingLink": "أدخل رابط أو كود ميتنج صحيحاً",
+  "meetingHistoryTab": "السجل",
+  "meetingScheduleTab": "الجدول",
+  "noMeetingHistory": "لا يوجد سجل اجتماعات بعد",
+  "noMeetingHistorySubtitle": "الاجتماعات التي تنشئها أو تنضم إليها ستظهر هنا",
+  "noScheduledMeetings": "لا توجد مواعيد مجدولة",
+  "noScheduledMeetingsSubtitle": "أضف جدولاً أسبوعياً أو شهرياً أو بأيام محددة في السنة",
+  "addScheduleAction": "إضافة للجدول",
+  "rejoinAction": "إعادة الدخول",
+  "startNowAction": "بدء",
+  "copyLinkAction": "نسخ الرابط",
+  "hostBadge": "مضيف",
+  "guestBadge": "مشارك",
+  "recurrenceWeekly": "أسبوعي",
+  "recurrenceMonthly": "شهري",
+  "recurrenceYearlyDates": "أيام محددة في السنة",
+  "pickTimeLabel": "الوقت",
+  "selectWeekdaysLabel": "اختر أيام الأسبوع",
+  "selectMonthDaysLabel": "اختر أيام الشهر",
+  "selectYearDatesLabel": "اختر تواريخ في السنة",
+  "addDateAction": "إضافة تاريخ",
+  "enterDisplayNameHint": "اسمك",
+  "joinRoomAction": "دخول الآن",
+  "micLabel": "الميكروفون",
+  "cameraLabel": "الكاميرا",
+  "mushafTasmeeAction": "المصحف والتسميع",
+  "closeMushafAction": "إغلاق المصحف",
+  "saveScheduleAction": "حفظ في الجدول",
+  "scheduleValidationError": "يرجى إدخال الاسم واختيار يوم أو تاريخ واحد على الأقل"
 }

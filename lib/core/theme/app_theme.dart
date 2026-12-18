@@ -7,9 +7,9 @@ import 'app_palette.dart';
 /// يبني ThemeData لأي لوحة ألوان في الوضعين الفاتح والداكن
 /// من دالة واحدة، بدون تكرار الكود.
 abstract final class AppTheme {
-  static const double _radiusSmall = 12;
-  static const double _radiusMedium = 14;
-  static const double _radiusLarge = 16;
+  static const double _radiusSmall = 16;
+  static const double _radiusMedium = 18;
+  static const double _radiusLarge = 22;
 
   static ThemeData light(
     AppPalette palette, {
@@ -34,16 +34,38 @@ abstract final class AppTheme {
     var scheme = ColorScheme.fromSeed(
       seedColor: palette.seed,
       brightness: brightness,
+      dynamicSchemeVariant: DynamicSchemeVariant.vibrant,
     );
 
-    if (isDark && amoled) {
+    if (isDark) {
+      if (amoled) {
+        scheme = scheme.copyWith(
+          surface: Colors.black,
+          surfaceContainerLowest: Colors.black,
+          surfaceContainerLow: const Color(0xFF0A0A0A),
+          surfaceContainer: const Color(0xFF111111),
+          surfaceContainerHigh: const Color(0xFF181818),
+          surfaceContainerHighest: const Color(0xFF202020),
+        );
+      } else {
+        scheme = scheme.copyWith(
+          surface: const Color(0xFF0E1116),
+          surfaceContainerLowest: const Color(0xFF090B0E),
+          surfaceContainerLow: const Color(0xFF151922),
+          surfaceContainer: const Color(0xFF1B202B),
+          surfaceContainerHigh: const Color(0xFF222836),
+          surfaceContainerHighest: const Color(0xFF2A3142),
+          outlineVariant: const Color(0xFF2F3748),
+        );
+      }
+    } else {
       scheme = scheme.copyWith(
-        surface: Colors.black,
-        surfaceContainerLowest: Colors.black,
-        surfaceContainerLow: const Color(0xFF0A0A0A),
-        surfaceContainer: const Color(0xFF111111),
-        surfaceContainerHigh: const Color(0xFF181818),
-        surfaceContainerHighest: const Color(0xFF202020),
+        surface: const Color(0xFFF6F7FA),
+        surfaceContainerLowest: Colors.white,
+        surfaceContainerLow: Colors.white,
+        surfaceContainer: const Color(0xFFEEF1F6),
+        surfaceContainerHigh: const Color(0xFFE6EAF2),
+        surfaceContainerHighest: const Color(0xFFDDE3EE),
       );
     }
 
@@ -87,10 +109,10 @@ abstract final class AppTheme {
 
       // ---------- AppBar ----------
       appBarTheme: AppBarTheme(
-        backgroundColor: scheme.surface,
+        backgroundColor: scheme.surface.withValues(alpha: isDark ? 0.72 : 0.84),
         foregroundColor: scheme.onSurface,
         surfaceTintColor: Colors.transparent,
-        scrolledUnderElevation: 1,
+        scrolledUnderElevation: 0,
         elevation: 0,
         centerTitle: true,
         titleTextStyle: gf(
@@ -139,11 +161,15 @@ abstract final class AppTheme {
         ),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
-        backgroundColor: scheme.primaryContainer,
-        foregroundColor: scheme.onPrimaryContainer,
-        elevation: 2,
+        backgroundColor: scheme.primary.withValues(alpha: isDark ? 0.28 : 0.16),
+        foregroundColor: scheme.primary,
+        elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(_radiusLarge),
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(
+            color: scheme.primary.withValues(alpha: 0.32),
+            width: 1.15,
+          ),
         ),
       ),
 
@@ -229,28 +255,43 @@ abstract final class AppTheme {
 
       // ---------- Surfaces ----------
       cardTheme: CardThemeData(
-        color: scheme.surfaceContainerLow,
+        color: scheme.surfaceContainerLow.withValues(
+          alpha: isDark ? 0.68 : 0.82,
+        ),
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(_radiusLarge),
-          side: BorderSide(color: scheme.outlineVariant),
+          side: BorderSide(
+            color: isDark
+                ? Colors.white.withValues(alpha: 0.14)
+                : scheme.primary.withValues(alpha: 0.16),
+          ),
         ),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: scheme.surfaceContainerHigh,
+        backgroundColor: scheme.surfaceContainerHigh.withValues(
+          alpha: isDark ? 0.88 : 0.94,
+        ),
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(_radiusLarge + 4),
+          side: BorderSide(
+            color: isDark
+                ? Colors.white.withValues(alpha: 0.16)
+                : scheme.primary.withValues(alpha: 0.20),
+          ),
         ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: scheme.surfaceContainerLow,
+        backgroundColor: scheme.surfaceContainerLow.withValues(
+          alpha: isDark ? 0.86 : 0.94,
+        ),
         surfaceTintColor: Colors.transparent,
-        showDragHandle: true,
+        showDragHandle: false,
         shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
         ),
       ),
       snackBarTheme: SnackBarThemeData(
@@ -278,13 +319,19 @@ abstract final class AppTheme {
         ),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: scheme.surfaceContainerHigh,
-        selectedColor: scheme.secondaryContainer,
+        backgroundColor: scheme.surfaceContainerHigh.withValues(
+          alpha: isDark ? 0.55 : 0.72,
+        ),
+        selectedColor: scheme.primary.withValues(alpha: isDark ? 0.24 : 0.15),
         labelStyle: textTheme.labelLarge,
-        side: BorderSide(color: scheme.outlineVariant),
+        side: BorderSide(
+          color: isDark
+              ? Colors.white.withValues(alpha: 0.14)
+              : scheme.primary.withValues(alpha: 0.18),
+        ),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(22),
         ),
       ),
       dataTableTheme: DataTableThemeData(
