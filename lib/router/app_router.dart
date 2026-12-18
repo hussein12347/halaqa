@@ -72,6 +72,16 @@ class AppRouter {
         },
       ),
       GoRoute(
+        path: '/m/:code',
+        builder: (context, state) {
+          final code = state.pathParameters['code'] ?? '';
+          final session =
+              MeetingSessionInfo.tryParseInput(code) ??
+              MeetingSessionInfo.createNew();
+          return MeetingView(meeting: session);
+        },
+      ),
+      GoRoute(
         path: kQuranPageRoute,
         name: kQuranPageRoute,
         builder: (context, state) {

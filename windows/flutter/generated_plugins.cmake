@@ -3,6 +3,7 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
+  app_links
   flutter_webrtc
   media_kit_libs_windows_audio
   record_windows
