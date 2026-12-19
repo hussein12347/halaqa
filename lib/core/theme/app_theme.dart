@@ -95,9 +95,9 @@ abstract final class AppTheme {
     final buttonShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(_radiusSmall),
     );
-    const buttonPadding = EdgeInsets.symmetric(horizontal: 24, vertical: 16);
+    const buttonPadding = EdgeInsets.symmetric(horizontal: 18, vertical: 12);
     final buttonText = gf(
-      plain.labelLarge?.copyWith(fontSize: 16, fontWeight: FontWeight.w600),
+      plain.labelLarge?.copyWith(fontSize: 15, fontWeight: FontWeight.w600),
     );
 
     return base.copyWith(
@@ -227,8 +227,8 @@ abstract final class AppTheme {
           alpha: isDark ? 0.5 : 0.6,
         ),
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: 20,
-          vertical: 18,
+          horizontal: 14,
+          vertical: 12,
         ),
         border: inputBorder,
         enabledBorder: inputBorder,
@@ -312,7 +312,7 @@ abstract final class AppTheme {
 
       // ---------- Lists / Chips / Data ----------
       listTileTheme: ListTileThemeData(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
         iconColor: scheme.onSurfaceVariant,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(_radiusSmall),
@@ -323,15 +323,17 @@ abstract final class AppTheme {
           alpha: isDark ? 0.55 : 0.72,
         ),
         selectedColor: scheme.primary.withValues(alpha: isDark ? 0.24 : 0.15),
-        labelStyle: textTheme.labelLarge,
+        labelStyle: textTheme.labelLarge?.copyWith(fontSize: 12.5),
+        secondaryLabelStyle: textTheme.labelLarge?.copyWith(fontSize: 12),
         side: BorderSide(
           color: isDark
               ? Colors.white.withValues(alpha: 0.14)
               : scheme.primary.withValues(alpha: 0.18),
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        labelPadding: const EdgeInsets.symmetric(horizontal: 4),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(20),
         ),
       ),
       dataTableTheme: DataTableThemeData(
@@ -400,6 +402,7 @@ abstract final class AppTheme {
         fontWeight: FontWeight.w500,
         color: scheme.onSurfaceVariant,
       ),
+      bodySmall: t.bodySmall?.copyWith(fontSize: 12),
     );
   }
 

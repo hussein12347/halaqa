@@ -789,4 +789,144 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scheduleValidationError =>
       'Please enter a name and select at least one day/date';
+
+  @override
+  String get teacherToolsTitle => 'Teacher Quran Tools';
+
+  @override
+  String get teacherToolsSubtitle => 'Choose the tool for this live session';
+
+  @override
+  String get teacherRecitationTool => 'Student Recitation & Notes';
+
+  @override
+  String get teacherRecitationToolDesc =>
+      'Track live Tasmee\' and save notes in students\' Mushaf';
+
+  @override
+  String get interactiveMushafTool => 'Interactive Mushaf Board';
+
+  @override
+  String get interactiveMushafToolDesc =>
+      'Pen, highlighter, eraser & page turns synced to all students';
+
+  @override
+  String get selectStudentLabel => 'Student';
+
+  @override
+  String get noStudentsYet =>
+      'No students joined yet — you can practice locally';
+
+  @override
+  String get penToolLabel => 'Pen';
+
+  @override
+  String get highlighterToolLabel => 'Highlight';
+
+  @override
+  String get eraserToolLabel => 'Eraser';
+
+  @override
+  String get undoAction => 'Undo';
+
+  @override
+  String get clearPageAction => 'Clear';
+
+  @override
+  String get fullscreenAction => 'Fullscreen';
+
+  @override
+  String get selfPracticeLabel => 'Myself (Local)';
+
+  @override
+  String get studentNoteSent => 'Bookmark synced to student';
+
+  @override
+  String get sharePdfTool => 'Share Interactive PDF';
+
+  @override
+  String get sharePdfToolDesc =>
+      'Pick a PDF file to draw, highlight & sync live with students';
+
+  @override
+  String get savedPdfsLibraryTitle => 'Saved PDFs';
+
+  @override
+  String get savedPdfsLibrarySubtitle => 'Open shared PDFs offline anytime';
+
+  @override
+  String get noSavedPdfsYet => 'No saved PDFs yet';
+
+  @override
+  String get noSavedPdfsSubtitle =>
+      'PDFs shared by your teacher will be saved here automatically';
+
+  @override
+  String get saveAnnotationsAction => 'Save Annotations';
+
+  @override
+  String get annotationsSavedBadge => 'Annotations Saved';
+
+  @override
+  String get annotationsSavedMessage => 'Teacher annotations saved to this PDF';
+
+  @override
+  String get annotationsRemovedMessage => 'Saved annotations removed';
+
+  @override
+  String get receivingPdfLabel => 'Receiving PDF...';
+
+  @override
+  String get pdfCachedMessage => 'Opened from local cache';
+
+  @override
+  String get pdfSavedLocallyMessage => 'PDF saved locally for offline access';
+
+  @override
+  String get deletePdfConfirm => 'Delete this PDF from your library?';
+
+  @override
+  String get openPdfAction => 'Open';
+
+  @override
+  String get redoAction => 'Redo';
+
+  @override
+  String get shareHtmlTool => 'Share Interactive HTML';
+
+  @override
+  String get shareHtmlToolDesc =>
+      'Pick or reuse an HTML page — scroll & clicks sync live both ways';
+
+  @override
+  String get savedLibraryTitle => 'Saved Files';
+
+  @override
+  String get savedLibrarySubtitle =>
+      'Open shared PDFs and HTML pages offline anytime';
+
+  @override
+  String get savedPdfsTab => 'PDFs';
+
+  @override
+  String get savedHtmlsTab => 'HTML Pages';
+
+  @override
+  String get noSavedHtmlsYet => 'No saved HTML pages yet';
+
+  @override
+  String get noSavedHtmlsSubtitle =>
+      'HTML pages you share or receive will appear here for instant reuse';
+
+  @override
+  String get pickNewFileAction => 'Pick New File';
+
+  @override
+  String get savedFilesQuickReuseTitle => 'Previously Used Files';
+
+  @override
+  String get receivingHtmlLabel => 'Receiving HTML...';
+
+  @override
+  String get coBrowsingActiveBadge => 'Live Sync Active';
 }

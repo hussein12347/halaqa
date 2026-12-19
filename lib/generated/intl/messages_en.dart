@@ -67,6 +67,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Add to Favorites"),
         "allErrorsSavedMessage":
             MessageLookupByLibrary.simpleMessage("All errors saved"),
+        "annotationsRemovedMessage":
+            MessageLookupByLibrary.simpleMessage("Saved annotations removed"),
+        "annotationsSavedBadge":
+            MessageLookupByLibrary.simpleMessage("Annotations Saved"),
+        "annotationsSavedMessage": MessageLookupByLibrary.simpleMessage(
+            "Teacher annotations saved to this PDF"),
         "appName": MessageLookupByLibrary.simpleMessage("Halaqa"),
         "appTagline": MessageLookupByLibrary.simpleMessage(
             "Quran recitation & study companion"),
@@ -80,9 +86,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "back": MessageLookupByLibrary.simpleMessage("back"),
         "cameraLabel": MessageLookupByLibrary.simpleMessage("Camera"),
         "cancelAction": MessageLookupByLibrary.simpleMessage("Cancel"),
+        "clearPageAction": MessageLookupByLibrary.simpleMessage("Clear"),
         "closeAction": MessageLookupByLibrary.simpleMessage("Close"),
         "closeMushafAction":
             MessageLookupByLibrary.simpleMessage("Close Mushaf"),
+        "coBrowsingActiveBadge":
+            MessageLookupByLibrary.simpleMessage("Live Sync Active"),
         "confirmDeleteAllErrors":
             MessageLookupByLibrary.simpleMessage("Delete all saved errors?"),
         "confirmDeleteAllNotes":
@@ -102,6 +111,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "customValue": MessageLookupByLibrary.simpleMessage("Custom value"),
         "deleteAction": MessageLookupByLibrary.simpleMessage("Delete"),
         "deleteAllAction": MessageLookupByLibrary.simpleMessage("Delete All"),
+        "deletePdfConfirm": MessageLookupByLibrary.simpleMessage(
+            "Delete this PDF from your library?"),
         "downloadFullQuran":
             MessageLookupByLibrary.simpleMessage("Download Full Quran"),
         "downloadSurahAction":
@@ -114,6 +125,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "enterAyahRangeHint": m3,
         "enterDisplayNameHint":
             MessageLookupByLibrary.simpleMessage("Your name"),
+        "eraserToolLabel": MessageLookupByLibrary.simpleMessage("Eraser"),
         "errorDeletedMessage":
             MessageLookupByLibrary.simpleMessage("Error removed"),
         "errorDetailsLabel":
@@ -121,13 +133,20 @@ class MessageLookup extends MessageLookupByLibrary {
         "errorSavedMessage":
             MessageLookupByLibrary.simpleMessage("Error saved"),
         "exampleHint": m4,
+        "fullscreenAction": MessageLookupByLibrary.simpleMessage("Fullscreen"),
         "goAction": MessageLookupByLibrary.simpleMessage("Go"),
         "goToPageTitle": MessageLookupByLibrary.simpleMessage("Go to page"),
         "guestBadge": MessageLookupByLibrary.simpleMessage("Joined"),
         "hideWordsAction": MessageLookupByLibrary.simpleMessage("Hide Words"),
         "hideWordsSubtitle": MessageLookupByLibrary.simpleMessage(
             "Hide words until you recite them"),
+        "highlighterToolLabel":
+            MessageLookupByLibrary.simpleMessage("Highlight"),
         "hostBadge": MessageLookupByLibrary.simpleMessage("Host"),
+        "interactiveMushafTool":
+            MessageLookupByLibrary.simpleMessage("Interactive Mushaf Board"),
+        "interactiveMushafToolDesc": MessageLookupByLibrary.simpleMessage(
+            "Pen, highlighter, eraser & page turns synced to all students"),
         "invalidMeetingLink": MessageLookupByLibrary.simpleMessage(
             "Enter a valid meeting link or code"),
         "joinMeetingAction":
@@ -168,12 +187,22 @@ class MessageLookup extends MessageLookupByLibrary {
             "Tap any highlighted word during Tasmee or save from the report"),
         "noSavedErrorsYet":
             MessageLookupByLibrary.simpleMessage("No saved errors yet"),
+        "noSavedHtmlsSubtitle": MessageLookupByLibrary.simpleMessage(
+            "HTML pages you share or receive will appear here for instant reuse"),
+        "noSavedHtmlsYet":
+            MessageLookupByLibrary.simpleMessage("No saved HTML pages yet"),
+        "noSavedPdfsSubtitle": MessageLookupByLibrary.simpleMessage(
+            "PDFs shared by your teacher will be saved here automatically"),
+        "noSavedPdfsYet":
+            MessageLookupByLibrary.simpleMessage("No saved PDFs yet"),
         "noScheduledMeetings":
             MessageLookupByLibrary.simpleMessage("No scheduled meetings"),
         "noScheduledMeetingsSubtitle": MessageLookupByLibrary.simpleMessage(
             "Add a weekly, monthly, or yearly schedule"),
         "noSearchResults":
             MessageLookupByLibrary.simpleMessage("No matching ayahs found"),
+        "noStudentsYet": MessageLookupByLibrary.simpleMessage(
+            "No students joined yet — you can practice locally"),
         "noneOption": MessageLookupByLibrary.simpleMessage("None"),
         "notRecitedLabel": MessageLookupByLibrary.simpleMessage("Not recited"),
         "noteContentHint": MessageLookupByLibrary.simpleMessage(
@@ -189,6 +218,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "notesTitle": MessageLookupByLibrary.simpleMessage("Bookmarks"),
         "offOption": MessageLookupByLibrary.simpleMessage("Off"),
         "openInMushaf": MessageLookupByLibrary.simpleMessage("Open in Mushaf"),
+        "openPdfAction": MessageLookupByLibrary.simpleMessage("Open"),
         "pauseAction": MessageLookupByLibrary.simpleMessage("Pause"),
         "pauseBetweenAyahs":
             MessageLookupByLibrary.simpleMessage("Pause Between Ayahs"),
@@ -197,6 +227,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "pauseSecondsTitle":
             MessageLookupByLibrary.simpleMessage("Pause (seconds)"),
         "pausedReciter": m5,
+        "pdfCachedMessage":
+            MessageLookupByLibrary.simpleMessage("Opened from local cache"),
+        "pdfSavedLocallyMessage": MessageLookupByLibrary.simpleMessage(
+            "PDF saved locally for offline access"),
+        "penToolLabel": MessageLookupByLibrary.simpleMessage("Pen"),
+        "pickNewFileAction":
+            MessageLookupByLibrary.simpleMessage("Pick New File"),
         "pickTimeLabel": MessageLookupByLibrary.simpleMessage("Time"),
         "playAyah": MessageLookupByLibrary.simpleMessage("Play Ayah"),
         "playRecitation":
@@ -233,6 +270,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "rangeFrom": MessageLookupByLibrary.simpleMessage("From"),
         "rangeRepeat": MessageLookupByLibrary.simpleMessage("Range Repeat"),
         "rangeTo": MessageLookupByLibrary.simpleMessage("To"),
+        "receivingHtmlLabel":
+            MessageLookupByLibrary.simpleMessage("Receiving HTML..."),
+        "receivingPdfLabel":
+            MessageLookupByLibrary.simpleMessage("Receiving PDF..."),
         "recitation": MessageLookupByLibrary.simpleMessage("recitation"),
         "recitationAudioDownloadsTitle":
             MessageLookupByLibrary.simpleMessage("Recitation Audio Downloads"),
@@ -243,17 +284,32 @@ class MessageLookup extends MessageLookupByLibrary {
         "recurrenceWeekly": MessageLookupByLibrary.simpleMessage("Weekly"),
         "recurrenceYearlyDates":
             MessageLookupByLibrary.simpleMessage("Specific Dates"),
+        "redoAction": MessageLookupByLibrary.simpleMessage("Redo"),
         "rejoinAction": MessageLookupByLibrary.simpleMessage("Rejoin"),
         "resumeAction": MessageLookupByLibrary.simpleMessage("Resume"),
         "resumeHoldSettings":
             MessageLookupByLibrary.simpleMessage("Resume (hold for settings)"),
         "saveAllErrorsAction":
             MessageLookupByLibrary.simpleMessage("Save All Errors"),
+        "saveAnnotationsAction":
+            MessageLookupByLibrary.simpleMessage("Save Annotations"),
         "saveErrorAction": MessageLookupByLibrary.simpleMessage("Save Error"),
         "saveNoteAction": MessageLookupByLibrary.simpleMessage("Save Bookmark"),
         "saveScheduleAction":
             MessageLookupByLibrary.simpleMessage("Save Schedule"),
         "savedErrorsTab": MessageLookupByLibrary.simpleMessage("Saved Errors"),
+        "savedFilesQuickReuseTitle":
+            MessageLookupByLibrary.simpleMessage("Previously Used Files"),
+        "savedHtmlsTab": MessageLookupByLibrary.simpleMessage("HTML Pages"),
+        "savedLibrarySubtitle": MessageLookupByLibrary.simpleMessage(
+            "Open shared PDFs and HTML pages offline anytime"),
+        "savedLibraryTitle":
+            MessageLookupByLibrary.simpleMessage("Saved Files"),
+        "savedPdfsLibrarySubtitle": MessageLookupByLibrary.simpleMessage(
+            "Open shared PDFs offline anytime"),
+        "savedPdfsLibraryTitle":
+            MessageLookupByLibrary.simpleMessage("Saved PDFs"),
+        "savedPdfsTab": MessageLookupByLibrary.simpleMessage("PDFs"),
         "scheduleValidationError": MessageLookupByLibrary.simpleMessage(
             "Please enter a name and select at least one day/date"),
         "searchAyahHint": MessageLookupByLibrary.simpleMessage(
@@ -268,10 +324,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "selectMonthDaysLabel":
             MessageLookupByLibrary.simpleMessage("Select days of month"),
         "selectReciter": MessageLookupByLibrary.simpleMessage("Select Reciter"),
+        "selectStudentLabel": MessageLookupByLibrary.simpleMessage("Student"),
         "selectWeekdaysLabel":
             MessageLookupByLibrary.simpleMessage("Select weekdays"),
         "selectYearDatesLabel":
             MessageLookupByLibrary.simpleMessage("Select dates in the year"),
+        "selfPracticeLabel":
+            MessageLookupByLibrary.simpleMessage("Myself (Local)"),
         "settingsAboutSection": MessageLookupByLibrary.simpleMessage("About"),
         "settingsAppearanceSection":
             MessageLookupByLibrary.simpleMessage("Appearance"),
@@ -281,6 +340,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "settingsTypographySection":
             MessageLookupByLibrary.simpleMessage("Typography & Language"),
         "settingsVersionLabel": MessageLookupByLibrary.simpleMessage("Version"),
+        "shareHtmlTool":
+            MessageLookupByLibrary.simpleMessage("Share Interactive HTML"),
+        "shareHtmlToolDesc": MessageLookupByLibrary.simpleMessage(
+            "Pick or reuse an HTML page — scroll & clicks sync live both ways"),
+        "sharePdfTool":
+            MessageLookupByLibrary.simpleMessage("Share Interactive PDF"),
+        "sharePdfToolDesc": MessageLookupByLibrary.simpleMessage(
+            "Pick a PDF file to draw, highlight & sync live with students"),
         "shortLinkCopied":
             MessageLookupByLibrary.simpleMessage("Short meeting link copied"),
         "showWordsAction": MessageLookupByLibrary.simpleMessage("Show Words"),
@@ -298,6 +365,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "stopAction": MessageLookupByLibrary.simpleMessage("Stop"),
         "stopRecitation":
             MessageLookupByLibrary.simpleMessage("Stop Recitation"),
+        "studentNoteSent":
+            MessageLookupByLibrary.simpleMessage("Bookmark synced to student"),
         "surahName": m15,
         "tadabburAndAction":
             MessageLookupByLibrary.simpleMessage("Tadabbur & Action"),
@@ -348,6 +417,14 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Skipped / Unmatched"),
         "tasmeeTajweedWarnings":
             MessageLookupByLibrary.simpleMessage("Tajweed"),
+        "teacherRecitationTool":
+            MessageLookupByLibrary.simpleMessage("Student Recitation & Notes"),
+        "teacherRecitationToolDesc": MessageLookupByLibrary.simpleMessage(
+            "Track live Tasmee\' and save notes in students\' Mushaf"),
+        "teacherToolsSubtitle": MessageLookupByLibrary.simpleMessage(
+            "Choose the tool for this live session"),
+        "teacherToolsTitle":
+            MessageLookupByLibrary.simpleMessage("Teacher Quran Tools"),
         "themeAmoledSubtitle": MessageLookupByLibrary.simpleMessage(
             "Pure black background in dark mode"),
         "themeAmoledTitle":
@@ -393,6 +470,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "themeToggleTooltip": MessageLookupByLibrary.simpleMessage(
             "Switch between light and dark"),
         "translationTab": MessageLookupByLibrary.simpleMessage("Translation"),
+        "undoAction": MessageLookupByLibrary.simpleMessage("Undo"),
         "updateNoteAction":
             MessageLookupByLibrary.simpleMessage("Update Bookmark"),
         "verseRepeat": MessageLookupByLibrary.simpleMessage("Verse Repeat"),

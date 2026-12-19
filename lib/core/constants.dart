@@ -16,3 +16,11 @@ const String kMeetingHistoryBoxName = 'meeting_history';
 const int kMeetingScheduleHiveId = 3;
 
 const String kMeetingScheduleBoxName = 'meeting_schedule';
+
+const int kSavedPdfHiveId = 4;
+
+const String kSavedPdfBoxName = 'saved_pdfs';
+
+const int kSavedHtmlHiveId = 5;
+
+const String kSavedHtmlBoxName = 'saved_htmls';

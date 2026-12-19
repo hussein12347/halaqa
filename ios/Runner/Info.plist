@@ -27,7 +27,13 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Halaqa uses the microphone while you recite so the on-device model can show what it heard.</string>
+	<string>Halaqa uses the microphone for Quran recitation and live meetings.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Halaqa uses the camera during live video meetings.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Halaqa accesses files to share PDFs and learning materials in meetings.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Halaqa uses the local network to connect peers in live P2P meetings.</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -44,6 +50,7 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
+		<string>voip</string>
 	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>

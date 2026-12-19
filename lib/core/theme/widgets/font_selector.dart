@@ -21,9 +21,11 @@ class FontSelector extends StatelessWidget {
       children: [
         for (final font in controller.fonts)
           ChoiceChip(
+            visualDensity: VisualDensity.compact,
+            materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
             label: Text(
               '${font.label}  $sample',
-              style: GoogleFonts.getFont(font.family),
+              style: GoogleFonts.getFont(font.family, fontSize: 12.5),
             ),
             selected: font == controller.font,
             onSelected: (_) => controller.setFont(font),

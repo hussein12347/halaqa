@@ -28,8 +28,8 @@ class MobileNavBar extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
         child: GlassSurface(
           radius: 30,
-          blurSigma: 12,
-          useGradient: false,
+          blurSigma: 3,
+          tintOpacity: 0.65,
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           child: GNav(
             selectedIndex: selectedIndex,

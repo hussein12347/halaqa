@@ -55,21 +55,14 @@ class _QuranIndexWidgetState extends State<QuranIndexWidget> {
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     final l10n = S.of(context);
 
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      floatingActionButton: FloatingActionButton(
-        tooltip: l10n.notesTitle,
-        onPressed: () => context.push(AppRouter.kNotesRoute),
-        child: const Icon(Icons.bookmarks_outlined),
-      ),
-      body: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1200),
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 1200),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 2),
                 child: Builder(
                   builder: (context) {
                     final theme = Theme.of(context);
@@ -83,50 +76,49 @@ class _QuranIndexWidgetState extends State<QuranIndexWidget> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.headlineSmall?.copyWith(
+                              fontSize: 20,
                               fontWeight: FontWeight.w800,
-                              letterSpacing: isArabic ? 0 : -0.4,
+                              letterSpacing: isArabic ? 0 : -0.3,
                             ),
                           ),
                         ),
-                        const SizedBox(width: 12),
-                        Material(
-                          color: Colors.transparent,
+                        const SizedBox(width: 8),
+                        Tooltip(
+                          message: l10n.searchAyahTitle,
                           child: InkWell(
-                            borderRadius: BorderRadius.circular(24),
+                            borderRadius: BorderRadius.circular(13),
                             onTap: () =>
                                 context.push(AppRouter.kQuranSearchRoute),
                             child: Ink(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 14,
-                                vertical: 9,
-                              ),
+                              padding: const EdgeInsets.all(9),
                               decoration: AppGlassStyle.pillDecoration(
                                 context,
-                                radius: 24,
+                                radius: 13,
                               ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    Icons.search_rounded,
-                                    size: 18,
-                                    color: scheme.primary,
-                                  ),
-                                  const SizedBox(width: 6),
-                                  Text(
-                                    l10n.searchAyahTitle,
-                                    style: theme.textTheme.labelLarge?.copyWith(
-                                      color: scheme.onSurface,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Icon(
-                                    Icons.mic_none_rounded,
-                                    size: 17,
-                                    color: scheme.primary,
-                                  ),
-                                ],
+                              child: Icon(
+                                Icons.search_rounded,
+                                size: 20,
+                                color: scheme.primary,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Tooltip(
+                          message: l10n.notesTitle,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(13),
+                            onTap: () => context.push(AppRouter.kNotesRoute),
+                            child: Ink(
+                              padding: const EdgeInsets.all(9),
+                              decoration: AppGlassStyle.pillDecoration(
+                                context,
+                                radius: 13,
+                              ),
+                              child: Icon(
+                                Icons.bookmarks_outlined,
+                                size: 20,
+                                color: scheme.primary,
                               ),
                             ),
                           ),
@@ -160,12 +152,12 @@ class _QuranIndexWidgetState extends State<QuranIndexWidget> {
                   SliverPersistentHeader(
                     pinned: true,
                     delegate: _PinnedHeaderDelegate(
-                      height: 148,
+                      height: 106,
                       child: ColoredBox(
                         color: Theme.of(context)
                             .colorScheme
                             .surface
-                            .withValues(alpha: 0.92),
+                            .withValues(alpha: 0.94),
                         child: SingleChildScrollView(
                           physics: const NeverScrollableScrollPhysics(),
                           child: QuranIndexHeader(
@@ -194,7 +186,6 @@ class _QuranIndexWidgetState extends State<QuranIndexWidget> {
           ],
         ),
       ),
-    ),
     );
   }
 
@@ -306,19 +297,19 @@ class _ResponsiveIndexList extends StatelessWidget {
     }
 
     final bottomInset = MediaQuery.paddingOf(context).bottom;
-    final listBottomPadding = bottomInset > 0 ? bottomInset + 12 : 20.0;
+    final listBottomPadding = bottomInset > 0 ? bottomInset + 12 : 16.0;
 
     return SliverLayoutBuilder(
       builder: (context, constraints) {
         if (constraints.crossAxisExtent >= 680) {
           return SliverPadding(
-            padding: EdgeInsets.fromLTRB(16, 4, 16, listBottomPadding),
+            padding: EdgeInsets.fromLTRB(14, 4, 14, listBottomPadding),
             sliver: SliverGrid(
               gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                 maxCrossAxisExtent: 400,
-                mainAxisExtent: 92,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
+                mainAxisExtent: 82,
+                crossAxisSpacing: 10,
+                mainAxisSpacing: 10,
               ),
               delegate: SliverChildBuilderDelegate(
                 itemBuilder,
@@ -329,10 +320,10 @@ class _ResponsiveIndexList extends StatelessWidget {
         }
 
         return SliverPadding(
-          padding: EdgeInsets.fromLTRB(16, 4, 16, listBottomPadding),
+          padding: EdgeInsets.fromLTRB(14, 4, 14, listBottomPadding),
           sliver: SliverList.separated(
             itemCount: itemCount,
-            separatorBuilder: (_, __) => const SizedBox(height: 10),
+            separatorBuilder: (_, __) => const SizedBox(height: 8),
             itemBuilder: itemBuilder,
           ),
         );

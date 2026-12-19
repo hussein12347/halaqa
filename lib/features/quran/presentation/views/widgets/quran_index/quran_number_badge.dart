@@ -14,20 +14,21 @@ class QuranNumberBadge extends StatelessWidget {
     final scheme = theme.colorScheme;
 
     return SizedBox(
-      width: 48,
-      height: 48,
+      width: 42,
+      height: 42,
       child: Stack(
         alignment: Alignment.center,
         children: [
           SvgPicture.asset(
             AppAssets.rubElHizbSvg,
-            width: 48,
-            height: 48,
+            width: 42,
+            height: 42,
             colorFilter: ColorFilter.mode(scheme.primary, BlendMode.srcIn),
           ),
           Text(
             number,
             style: theme.textTheme.labelMedium?.copyWith(
+              fontSize: 11,
               color: scheme.onSurface,
               fontWeight: FontWeight.w800,
             ),

@@ -7,18 +7,54 @@ import 'package:halaqa/features/meeting/data/services/meeting_ice_config_manager
 import 'package:p2p_rooms/meeting_ui.dart';
 import 'package:p2p_rooms/p2p_rooms.dart';
 
-/// Connects `MeetingRoomController` over P2P WebRTC + Nostr signaling.
+/// Connects `MeetingRoomController` over P2P WebRTC + Nostr signaling
+/// using the exact same relay and STUN/TURN servers as `quran_meeting`.
 class P2PMeetingService {
+  static const String _envTurnUser = String.fromEnvironment('TURN_USER');
+  static const String _envTurnPass = String.fromEnvironment('TURN_PASS');
+  static const String _envTurnUrl = String.fromEnvironment('TURN_URL');
+  static const String _envTurnProvider = String.fromEnvironment(
+    'TURN_PROVIDER',
+    defaultValue: 'metered',
+  );
+  static const String _iceCredentialsUrl = '';
+
   static Uint8List deriveNostrSecret(MeetingSessionInfo meeting) {
     final digest = sha256.convert(
       utf8.encode(
-        'halaqa_meeting|nostr|${meeting.id}|${meeting.password}',
+        'halaqa_meeting|nostr|${meeting.id}|${meeting.effectivePassword}',
       ),
     );
     return Uint8List.fromList(digest.bytes);
   }
 
   static IceConfig buildIceConfig() {
+    final user = _envTurnUser.trim();
+    final pass = _envTurnPass.trim();
+    final customUrl = _envTurnUrl.trim();
+
+    if (user.isNotEmpty && pass.isNotEmpty) {
+      var ice = IceConfig(
+        servers: [...PublicStun.all, PublicStun.googleExtra],
+        relayFallbackAfter: 2,
+      );
+      final turnServers = switch (_envTurnProvider.toLowerCase()) {
+        'expressturn' => TurnServers.expressTurn(
+          username: user,
+          credential: pass,
+          host: 'free.expressturn.com',
+        ),
+        'custom' when customUrl.isNotEmpty => TurnServers.custom(
+          urls: [customUrl],
+          username: user,
+          credential: pass,
+        ),
+        _ => TurnServers.metered(username: user, credential: pass),
+      };
+      ice = ice.withServers(turnServers);
+      return ice;
+    }
+
     return IceConfig(
       servers: MeetingIceConfigManager.iceServers,
       relayFallbackAfter: 2,
@@ -40,10 +76,16 @@ class P2PMeetingService {
       initialSecret: deriveNostrSecret(meeting),
     );
 
+    final iceProviders = <IceServerProvider>[
+      if (_iceCredentialsUrl.trim().isNotEmpty)
+        HttpIceServerProvider(Uri.parse(_iceCredentialsUrl.trim())),
+    ];
+
     await p2p.initialize(
       config: P2PConfig(
         signaling: adapter,
         ice: buildIceConfig(),
+        iceProviders: iceProviders,
         media: const MediaConfig(
           video: VideoConfig(
             width: 640,
@@ -70,7 +112,7 @@ class P2PMeetingService {
           ? await p2p.createRoom(
               options: RoomOptions(
                 roomId: meeting.id,
-                password: meeting.password,
+                password: meeting.effectivePassword,
                 maxParticipants: 12,
                 audioEnabled: request.audioEnabled,
                 videoEnabled: request.videoEnabled,
@@ -85,7 +127,7 @@ class P2PMeetingService {
             )
           : await p2p.joinRoom(
               roomId: meeting.id,
-              password: meeting.password,
+              password: meeting.effectivePassword,
               options: JoinOptions(
                 displayName: request.displayName,
                 audioEnabled: request.audioEnabled,

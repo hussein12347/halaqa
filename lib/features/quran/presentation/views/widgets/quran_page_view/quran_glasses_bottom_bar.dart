@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:halaqa/core/theme/theme.dart';
-import 'package:halaqa/core/widgets/neon_glass_button.dart';
 import 'package:halaqa/features/quran/data/models/reciter_model.dart';
 import 'package:halaqa/features/quran/data/services/quran_tasmee_service.dart';
 import 'package:halaqa/features/quran/data/services/talqeen_audio_player.dart';
@@ -32,76 +31,61 @@ class QuranGlassesBottomBar extends StatelessWidget {
 
         return LayoutBuilder(
           builder: (context, constraints) {
-            final isCompact = constraints.maxWidth < 400;
+            final width = constraints.maxWidth;
+            final isCompact = width < 400;
+            final showReciterName = width >= 380;
 
             return Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 640),
                 child: GlassSurface(
-                  radius: 32,
+                  radius: 28,
                   blurSigma: 2,
                   padding: EdgeInsets.symmetric(
-                    horizontal: isCompact ? 10 : 14,
-                    vertical: isCompact ? 8 : 9,
+                    horizontal: isCompact ? 8 : 10,
+                    vertical: 7,
                   ),
                   child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (constraints.maxWidth < 360)
-                            ConstrainedBox(
-                              constraints: BoxConstraints(
-                                maxWidth: constraints.maxWidth * 0.34,
-                              ),
-                              child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                                child: NeonGlassButton(
-                                  title: S.of(context).recitation,
-                                  icon: Icons.mic_rounded,
-                                  onPressed: () =>
-                                      _startTasmeeFromPage(context, audio),
-                                ),
-                              ),
-                            )
-                          else
-                            NeonGlassButton(
-                              title: S.of(context).recitation,
-                              icon: Icons.mic_rounded,
-                              onPressed: () =>
-                                  _startTasmeeFromPage(context, audio),
-                            ),
-                          _GlassDivider(
-                            scheme: scheme,
-                            margin: isCompact ? 6 : 10,
-                          ),
-                          _PlayPauseButton(
-                            audio: audio,
-                            currentPageNumber: currentPageNumber,
-                            isArabic: isArabic,
-                          ),
-                          SizedBox(width: isCompact ? 6 : 8),
-                          Flexible(
-                            child: _ReciterDropdownChip(
-                              selected: audio.selectedReciter,
-                              isArabic: isArabic,
-                              showName: constraints.maxWidth >= 320,
-                              onSelected: audio.setReciter,
-                            ),
-                          ),
-                          if (audio.hasActiveSession) ...[
-                            _GlassDivider(
-                              scheme: scheme,
-                              margin: isCompact ? 6 : 10,
-                            ),
-                            _StopRecitationButton(
-                              audio: audio,
-                              isArabic: isArabic,
-                            ),
-                          ],
-                        ],
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _RecitationButton(
+                        title: S.of(context).recitation,
+                        onPressed: () =>
+                            _startTasmeeFromPage(context, audio),
                       ),
-                    ),
+                      _GlassDivider(
+                        scheme: scheme,
+                        margin: isCompact ? 6 : 10,
+                      ),
+                      _PlayPauseButton(
+                        audio: audio,
+                        currentPageNumber: currentPageNumber,
+                        isArabic: isArabic,
+                      ),
+                      SizedBox(width: isCompact ? 6 : 8),
+                      Flexible(
+                        child: _ReciterDropdownChip(
+                          selected: audio.selectedReciter,
+                          isArabic: isArabic,
+                          showName: showReciterName,
+                          onSelected: audio.setReciter,
+                        ),
+                      ),
+                      if (audio.hasActiveSession) ...[
+                        _GlassDivider(
+                          scheme: scheme,
+                          margin: isCompact ? 6 : 10,
+                        ),
+                        _StopRecitationButton(
+                          audio: audio,
+                          isArabic: isArabic,
+                        ),
+                      ],
+                    ],
                   ),
-                );
+                ),
+              ),
+            );
           },
         );
       },
@@ -127,6 +111,58 @@ class QuranGlassesBottomBar extends StatelessWidget {
       endAyah: config.endAyah,
       hideWords: config.hideWords,
       tajweedCheck: config.tajweedCheck,
+    );
+  }
+}
+
+class _RecitationButton extends StatelessWidget {
+  final String title;
+  final VoidCallback onPressed;
+
+  const _RecitationButton({
+    required this.title,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: onPressed,
+        child: Ink(
+          height: 40,
+          padding: const EdgeInsets.symmetric(horizontal: 11),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            color: scheme.primary.withValues(alpha: isDark ? 0.20 : 0.11),
+            border: Border.all(
+              color: scheme.primary.withValues(alpha: 0.32),
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.mic_rounded, size: 18, color: scheme.primary),
+              const SizedBox(width: 5),
+              Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
+                  color: scheme.primary,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -309,10 +345,10 @@ class _ReciterDropdownChip extends StatelessWidget {
               backgroundColor: scheme.primary.withValues(alpha: 0.18),
             ),
             if (showName) ...[
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               Flexible(
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 160),
+                  constraints: const BoxConstraints(maxWidth: 110),
                   child: Text(
                     selected.localizedName(isArabic),
                     maxLines: 1,

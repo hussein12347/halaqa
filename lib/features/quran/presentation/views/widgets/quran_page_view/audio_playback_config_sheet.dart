@@ -209,22 +209,25 @@ class _AudioPlaybackConfigSheetState extends State<AudioPlaybackConfigSheet> {
     final reciter = _audio.selectedReciter;
     final totalSelectedAyahs = _calculateTotalAyahs();
 
+    final size = MediaQuery.sizeOf(context);
+    final isCompact = size.width < 480 || size.height < 760;
+
     return SafeArea(
       child: Center(
         child: ConstrainedBox(
           constraints: BoxConstraints(
-            maxWidth: 580,
-            maxHeight: MediaQuery.sizeOf(context).height * 0.90,
+            maxWidth: 560,
+            maxHeight: size.height * (isCompact ? 0.78 : 0.86),
           ),
           child: Padding(
             padding: EdgeInsets.fromLTRB(
               12,
+              8,
               12,
-              12,
-              12 + MediaQuery.viewInsetsOf(context).bottom,
+              8 + MediaQuery.viewInsetsOf(context).bottom,
             ),
             child: GlassSurface(
-              radius: 30,
+              radius: 26,
               blurSigma: 10,
               tintOpacity: 1.08,
               child: Column(
@@ -232,7 +235,12 @@ class _AudioPlaybackConfigSheetState extends State<AudioPlaybackConfigSheet> {
                     children: [
                       // Header
                       Container(
-                        padding: const EdgeInsets.fromLTRB(18, 12, 12, 14),
+                        padding: EdgeInsets.fromLTRB(
+                          14,
+                          isCompact ? 10 : 12,
+                          10,
+                          isCompact ? 10 : 12,
+                        ),
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             begin: Alignment.topLeft,
@@ -316,7 +324,12 @@ class _AudioPlaybackConfigSheetState extends State<AudioPlaybackConfigSheet> {
                       // Body
                       Flexible(
                         child: SingleChildScrollView(
-                          padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+                          padding: EdgeInsets.fromLTRB(
+                            14,
+                            isCompact ? 12 : 16,
+                            14,
+                            12,
+                          ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
@@ -559,61 +572,71 @@ class _AudioPlaybackConfigSheetState extends State<AudioPlaybackConfigSheet> {
                                       setState(() => _sleepTimerMinutes = v),
                                 ),
                               ),
-                              const SizedBox(height: 18),
-                              Container(
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(18),
-                                  gradient: LinearGradient(
-                                    colors: [
-                                      scheme.primary,
-                                      scheme.primary.withValues(alpha: 0.85),
-                                    ],
-                                  ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color:
-                                          scheme.primary.withValues(alpha: 0.3),
-                                      blurRadius: 16,
-                                      offset: const Offset(0, 6),
-                                    ),
-                                  ],
+                            ],
+                          ),
+                        ),
+                      ),
+                      // Pinned Footer Action
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          14,
+                          6,
+                          14,
+                          isCompact ? 12 : 14,
+                        ),
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16),
+                              gradient: LinearGradient(
+                                colors: [
+                                  scheme.primary,
+                                  scheme.primary.withValues(alpha: 0.85),
+                                ],
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: scheme.primary.withValues(alpha: 0.3),
+                                  blurRadius: 14,
+                                  offset: const Offset(0, 5),
                                 ),
-                                child: FilledButton.icon(
-                                  style: FilledButton.styleFrom(
-                                    backgroundColor: Colors.transparent,
-                                    shadowColor: Colors.transparent,
-                                    padding: const EdgeInsets.symmetric(
-                                      vertical: 15,
-                                    ),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(18),
-                                    ),
-                                  ),
-                                  onPressed: () async {
-                                    final cfg = RecitationPlaybackConfig(
-                                      startSurah: _startSurah,
-                                      startAyah: _startAyah,
-                                      endSurah: _endSurah,
-                                      endAyah: _endAyah,
-                                      verseRepeat: _verseRepeat,
-                                      rangeRepeat: _rangeRepeat,
-                                      verseGapSeconds: _verseGapSeconds,
-                                      sleepTimerMinutes: _sleepTimerMinutes,
-                                    );
-                                    Navigator.pop(context);
-                                    await _audio.playRange(cfg);
-                                  },
-                                  icon: const Icon(Icons.play_arrow_rounded),
-                                  label: Text(
-                                    l10n.startRecitationNow,
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 15,
-                                    ),
-                                  ),
+                              ],
+                            ),
+                            child: FilledButton.icon(
+                              style: FilledButton.styleFrom(
+                                backgroundColor: Colors.transparent,
+                                shadowColor: Colors.transparent,
+                                padding: EdgeInsets.symmetric(
+                                  vertical: isCompact ? 12 : 14,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16),
                                 ),
                               ),
-                            ],
+                              onPressed: () async {
+                                final cfg = RecitationPlaybackConfig(
+                                  startSurah: _startSurah,
+                                  startAyah: _startAyah,
+                                  endSurah: _endSurah,
+                                  endAyah: _endAyah,
+                                  verseRepeat: _verseRepeat,
+                                  rangeRepeat: _rangeRepeat,
+                                  verseGapSeconds: _verseGapSeconds,
+                                  sleepTimerMinutes: _sleepTimerMinutes,
+                                );
+                                Navigator.pop(context);
+                                await _audio.playRange(cfg);
+                              },
+                              icon: const Icon(Icons.play_arrow_rounded),
+                              label: Text(
+                                l10n.startRecitationNow,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 14.5,
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                       ),

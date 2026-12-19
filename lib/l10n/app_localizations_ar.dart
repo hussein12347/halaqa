@@ -785,4 +785,144 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get scheduleValidationError =>
       'يرجى إدخال الاسم واختيار يوم أو تاريخ واحد على الأقل';
+
+  @override
+  String get teacherToolsTitle => 'أدوات المعلم القرآنية';
+
+  @override
+  String get teacherToolsSubtitle => 'اختر الأداة المناسبة للجلسة الحالية';
+
+  @override
+  String get teacherRecitationTool => 'تتبع تسميع الطالب والملاحظات';
+
+  @override
+  String get teacherRecitationToolDesc =>
+      'متابعة التسميع المباشر وحفظ العلامات المرجعية في مصحف الطلاب';
+
+  @override
+  String get interactiveMushafTool => 'الشرح التفاعلي على المصحف';
+
+  @override
+  String get interactiveMushafToolDesc =>
+      'قلم وتظليل وأستيكة وتقليب الصفحات — يُعرض مباشرة للجميع';
+
+  @override
+  String get selectStudentLabel => 'الطالب';
+
+  @override
+  String get noStudentsYet => 'لم ينضم طلاب بعد — يمكنك التجربة محلياً';
+
+  @override
+  String get penToolLabel => 'قلم';
+
+  @override
+  String get highlighterToolLabel => 'تظليل';
+
+  @override
+  String get eraserToolLabel => 'أستيكة';
+
+  @override
+  String get undoAction => 'تراجع';
+
+  @override
+  String get clearPageAction => 'مسح';
+
+  @override
+  String get fullscreenAction => 'ملء الشاشة';
+
+  @override
+  String get selfPracticeLabel => 'نفسي (محلي)';
+
+  @override
+  String get studentNoteSent => 'تم إرسال العلامة المرجعية للطالب';
+
+  @override
+  String get sharePdfTool => 'مشاركة ملف PDF تفاعلي';
+
+  @override
+  String get sharePdfToolDesc =>
+      'اختر ملف PDF للشرح والرسم والتظليل ومزامنته مع الطلاب';
+
+  @override
+  String get savedPdfsLibraryTitle => 'ملفات PDF المحفوظة';
+
+  @override
+  String get savedPdfsLibrarySubtitle =>
+      'افتح الملفات المشتركة في أي وقت بدون إنترنت';
+
+  @override
+  String get noSavedPdfsYet => 'لا توجد ملفات PDF محفوظة بعد';
+
+  @override
+  String get noSavedPdfsSubtitle =>
+      'الملفات التي يشاركها المعلم تُحفظ هنا تلقائياً لفتحها في أي وقت';
+
+  @override
+  String get saveAnnotationsAction => 'حفظ التفاعل';
+
+  @override
+  String get annotationsSavedBadge => 'التفاعل محفوظ';
+
+  @override
+  String get annotationsSavedMessage => 'تم حفظ تفاعل المعلم على ملف الـ PDF';
+
+  @override
+  String get annotationsRemovedMessage => 'تم إلغاء حفظ التفاعل';
+
+  @override
+  String get receivingPdfLabel => 'جاري استلام الملف...';
+
+  @override
+  String get pdfCachedMessage => 'تم الفتح من النسخة المحفوظة';
+
+  @override
+  String get pdfSavedLocallyMessage => 'تم حفظ الملف محلياً لفتحه في أي وقت';
+
+  @override
+  String get deletePdfConfirm => 'حذف ملف الـ PDF هذا من المكتبة؟';
+
+  @override
+  String get openPdfAction => 'فتح';
+
+  @override
+  String get redoAction => 'استرجاع';
+
+  @override
+  String get shareHtmlTool => 'مشاركة صفحة HTML تفاعلية';
+
+  @override
+  String get shareHtmlToolDesc =>
+      'اختر ملف HTML أو أعد استخدام المحفوظ — التمرير والضغط يتزامن للطرفين';
+
+  @override
+  String get savedLibraryTitle => 'الملفات المحفوظة';
+
+  @override
+  String get savedLibrarySubtitle =>
+      'افتح ملفات PDF وصفحات HTML المشتركة في أي وقت';
+
+  @override
+  String get savedPdfsTab => 'ملفات PDF';
+
+  @override
+  String get savedHtmlsTab => 'صفحات HTML';
+
+  @override
+  String get noSavedHtmlsYet => 'لا توجد صفحات HTML محفوظة بعد';
+
+  @override
+  String get noSavedHtmlsSubtitle =>
+      'الصفحات التي تشاركها أو تستلمها تُحفظ هنا لإعادة استخدامها فوراً';
+
+  @override
+  String get pickNewFileAction => 'اختيار ملف جديد';
+
+  @override
+  String get savedFilesQuickReuseTitle => 'الملفات المستخدمة سابقاً';
+
+  @override
+  String get receivingHtmlLabel => 'جاري استلام الصفحة...';
+
+  @override
+  String get coBrowsingActiveBadge => 'تفاعل مشترك مباشر';
 }

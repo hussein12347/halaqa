@@ -124,15 +124,15 @@ class _AddMeetingScheduleDialogState extends State<AddMeetingScheduleDialog> {
 
     return Dialog(
       backgroundColor: Colors.transparent,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 480),
         child: GlassSurface(
-          radius: 28,
+          radius: 24,
           blurSigma: 10,
           tintOpacity: 1.05,
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(16),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -140,70 +140,90 @@ class _AddMeetingScheduleDialogState extends State<AddMeetingScheduleDialog> {
                 Row(
                   children: [
                     Container(
-                      width: 38,
-                      height: 38,
+                      width: 34,
+                      height: 34,
                       decoration: BoxDecoration(
                         color: scheme.primary.withValues(alpha: 0.14),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(11),
                       ),
                       child: Icon(
                         Icons.event_repeat_rounded,
+                        size: 19,
                         color: scheme.primary,
                       ),
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: 9),
                     Expanded(
                       child: Text(
                         l10n.addScheduleAction,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.titleMedium?.copyWith(
+                          fontSize: 15,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
                     ),
                     IconButton(
+                      visualDensity: VisualDensity.compact,
+                      constraints: const BoxConstraints(
+                        minWidth: 34,
+                        minHeight: 34,
+                      ),
+                      padding: EdgeInsets.zero,
                       onPressed: () => Navigator.pop(context),
-                      icon: const Icon(Icons.close_rounded, size: 20),
+                      icon: const Icon(Icons.close_rounded, size: 19),
                     ),
                   ],
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 10),
                 TextField(
                   controller: _titleController,
                   decoration: InputDecoration(
                     labelText: l10n.meetingNameLabel,
                     hintText: l10n.meetingNameHint,
-                    prefixIcon: const Icon(Icons.title_rounded),
+                    prefixIcon: const Icon(Icons.title_rounded, size: 19),
+                    prefixIconConstraints: const BoxConstraints(
+                      minWidth: 40,
+                      minHeight: 40,
+                    ),
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 10),
                 InkWell(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(14),
                   onTap: _pickTime,
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 12,
+                      horizontal: 12,
+                      vertical: 10,
                     ),
                     decoration: AppGlassStyle.pillDecoration(
                       context,
-                      radius: 16,
+                      radius: 14,
                     ),
                     child: Row(
                       children: [
                         Icon(
                           Icons.schedule_rounded,
-                          size: 19,
+                          size: 18,
                           color: scheme.primary,
                         ),
                         const SizedBox(width: 8),
-                        Text(
-                          l10n.pickTimeLabel,
-                          style: theme.textTheme.labelLarge,
+                        Expanded(
+                          child: Text(
+                            l10n.pickTimeLabel,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelLarge?.copyWith(
+                              fontSize: 12.5,
+                            ),
+                          ),
                         ),
-                        const Spacer(),
                         Text(
                           _time.format(context),
                           style: theme.textTheme.titleSmall?.copyWith(
+                            fontSize: 13.5,
                             color: scheme.primary,
                             fontWeight: FontWeight.w800,
                           ),
@@ -212,7 +232,7 @@ class _AddMeetingScheduleDialogState extends State<AddMeetingScheduleDialog> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 10),
                 Wrap(
                   spacing: 6,
                   runSpacing: 6,
@@ -241,7 +261,7 @@ class _AddMeetingScheduleDialogState extends State<AddMeetingScheduleDialog> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 10),
                 if (_recurrence == MeetingRecurrenceType.weekly) ...[
                   Text(
                     l10n.selectWeekdaysLabel,
@@ -352,10 +372,13 @@ class _AddMeetingScheduleDialogState extends State<AddMeetingScheduleDialog> {
                       }).toList(),
                     ),
                 ],
-                const SizedBox(height: 20),
+                const SizedBox(height: 14),
                 FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                  ),
                   onPressed: _save,
-                  icon: const Icon(Icons.check_rounded),
+                  icon: const Icon(Icons.check_rounded, size: 19),
                   label: Text(l10n.saveScheduleAction),
                 ),
               ],
@@ -385,16 +408,16 @@ class _RecurrenceChip extends StatelessWidget {
       borderRadius: BorderRadius.circular(18),
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
         decoration: AppGlassStyle.pillDecoration(
           context,
           active: selected,
-          radius: 18,
+          radius: 16,
         ),
         child: Text(
           label,
           style: TextStyle(
-            fontSize: 12.5,
+            fontSize: 12,
             fontWeight: FontWeight.w700,
             color: selected ? scheme.primary : scheme.onSurfaceVariant,
           ),

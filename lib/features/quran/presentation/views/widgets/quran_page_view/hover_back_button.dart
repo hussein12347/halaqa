@@ -30,10 +30,10 @@ class _HoverBackButtonState extends State<HoverBackButton> {
         widget.child,
 
         Positioned(
-          top: 0,
+          top: MediaQuery.paddingOf(context).top,
           left: 0,
           right: 0,
-          height: 90,
+          height: 80,
           child: MouseRegion(
             opaque: false,
             onEnter: (_) {

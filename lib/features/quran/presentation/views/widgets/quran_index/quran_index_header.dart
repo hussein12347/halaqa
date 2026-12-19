@@ -40,25 +40,44 @@ class QuranIndexHeader extends StatelessWidget {
     ];
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
+      padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
       child: Column(
         children: [
           Container(
             clipBehavior: Clip.antiAlias,
             decoration: AppGlassStyle.decoration(
               context,
-              radius: 20,
+              radius: 18,
               withShadow: false,
               useGradient: false,
             ),
             child: TextField(
               controller: searchController,
               onChanged: onQueryChanged,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                fontSize: 13.5,
+                color: scheme.onSurface,
+              ),
               decoration: InputDecoration(
+                isDense: true,
                 hintText: s.quranSearchHint,
-                prefixIcon: Icon(Icons.search_rounded, color: scheme.primary),
+                prefixIcon: Icon(
+                  Icons.search_rounded,
+                  size: 19,
+                  color: scheme.primary,
+                ),
+                prefixIconConstraints: const BoxConstraints(
+                  minWidth: 38,
+                  minHeight: 38,
+                ),
+                suffixIconConstraints: const BoxConstraints(
+                  minWidth: 38,
+                  minHeight: 38,
+                ),
                 suffixIcon: query.isNotEmpty
                     ? IconButton(
+                        padding: EdgeInsets.zero,
+                        iconSize: 18,
                         icon: const Icon(Icons.close_rounded),
                         onPressed: onClearSearch,
                       )
@@ -66,19 +85,20 @@ class QuranIndexHeader extends StatelessWidget {
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,
+                filled: false,
                 contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 14,
+                  horizontal: 12,
+                  vertical: 11,
                 ),
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
           Container(
-            padding: const EdgeInsets.all(4),
+            padding: const EdgeInsets.all(3),
             decoration: AppGlassStyle.decoration(
               context,
-              radius: 20,
+              radius: 18,
               withShadow: false,
               useGradient: false,
             ),
@@ -87,38 +107,39 @@ class QuranIndexHeader extends StatelessWidget {
                 for (final (tab, label, icon) in tabs)
                   Expanded(
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(14),
                       onTap: () => onTabChanged(tab),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 220),
                         curve: Curves.easeOutCubic,
-                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        padding: const EdgeInsets.symmetric(vertical: 8),
                         decoration: selectedTab == tab
                             ? AppGlassStyle.pillDecoration(
                                 context,
                                 active: true,
-                                radius: 16,
+                                radius: 14,
                               )
                             : BoxDecoration(
-                                borderRadius: BorderRadius.circular(16),
+                                borderRadius: BorderRadius.circular(14),
                               ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(
                               icon,
-                              size: 18,
+                              size: 16,
                               color: selectedTab == tab
                                   ? scheme.primary
                                   : scheme.onSurfaceVariant,
                             ),
-                            const SizedBox(width: 6),
+                            const SizedBox(width: 5),
                             Flexible(
                               child: Text(
                                 label,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: theme.textTheme.labelLarge?.copyWith(
+                                  fontSize: 12.5,
                                   color: selectedTab == tab
                                       ? scheme.onPrimaryContainer
                                       : scheme.onSurfaceVariant,

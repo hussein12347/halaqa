@@ -153,11 +153,12 @@ class _QuranSearchViewState extends State<QuranSearchView> {
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+                padding: const EdgeInsets.fromLTRB(14, 8, 14, 6),
                 child: Container(
+                  clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(
                     color: scheme.surfaceContainerLow,
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                       color: scheme.outlineVariant.withValues(alpha: 0.45),
                     ),
@@ -165,18 +166,35 @@ class _QuranSearchViewState extends State<QuranSearchView> {
                   child: TextField(
                     controller: _controller,
                     autofocus: true,
+                    style: theme.textTheme.bodyMedium?.copyWith(fontSize: 13.5),
                     onChanged: _onQueryChanged,
                     decoration: InputDecoration(
                       hintText: l10n.searchAyahHint,
+                      hintMaxLines: 1,
                       prefixIcon: Icon(
                         Icons.search_rounded,
+                        size: 20,
                         color: scheme.primary,
+                      ),
+                      prefixIconConstraints: const BoxConstraints(
+                        minWidth: 40,
+                        minHeight: 40,
+                      ),
+                      suffixIconConstraints: const BoxConstraints(
+                        minWidth: 40,
+                        minHeight: 40,
                       ),
                       suffixIcon: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           if (_query.isNotEmpty)
                             IconButton(
+                              constraints: const BoxConstraints(
+                                minWidth: 36,
+                                minHeight: 36,
+                              ),
+                              padding: EdgeInsets.zero,
+                              iconSize: 19,
                               icon: const Icon(Icons.close_rounded),
                               onPressed: () {
                                 _controller.clear();
@@ -184,9 +202,15 @@ class _QuranSearchViewState extends State<QuranSearchView> {
                               },
                             ),
                           IconButton(
+                            constraints: const BoxConstraints(
+                              minWidth: 36,
+                              minHeight: 36,
+                            ),
+                            padding: EdgeInsets.zero,
                             tooltip: l10n.voiceSearchAction,
                             icon: Icon(
                               Icons.mic_rounded,
+                              size: 20,
                               color: scheme.primary,
                             ),
                             onPressed: _openVoiceSearch,
@@ -195,8 +219,8 @@ class _QuranSearchViewState extends State<QuranSearchView> {
                       ),
                       border: InputBorder.none,
                       contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 14,
+                        horizontal: 12,
+                        vertical: 11,
                       ),
                     ),
                   ),
@@ -223,53 +247,76 @@ class _QuranSearchViewState extends State<QuranSearchView> {
                 child: _isSearching
                     ? const Center(child: CircularProgressIndicator())
                     : _query.isEmpty
-                    ? Center(
-                        child: Padding(
-                          padding: const EdgeInsets.all(28),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              InkWell(
-                                borderRadius: BorderRadius.circular(48),
-                                onTap: _openVoiceSearch,
-                                child: Container(
-                                  padding: const EdgeInsets.all(24),
-                                  decoration: BoxDecoration(
-                                    color: scheme.primary.withValues(
-                                      alpha: 0.12,
+                    ? LayoutBuilder(
+                        builder: (context, constraints) {
+                          return SingleChildScrollView(
+                            padding: const EdgeInsets.all(20),
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                minHeight: (constraints.maxHeight - 40).clamp(
+                                  0.0,
+                                  double.infinity,
+                                ),
+                              ),
+                              child: Center(
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    InkWell(
+                                      borderRadius: BorderRadius.circular(48),
+                                      onTap: _openVoiceSearch,
+                                      child: Container(
+                                        padding: const EdgeInsets.all(18),
+                                        decoration: BoxDecoration(
+                                          color: scheme.primary.withValues(
+                                            alpha: 0.12,
+                                          ),
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: Icon(
+                                          Icons.mic_rounded,
+                                          size: 40,
+                                          color: scheme.primary,
+                                        ),
+                                      ),
                                     ),
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: Icon(
-                                    Icons.mic_rounded,
-                                    size: 48,
-                                    color: scheme.primary,
-                                  ),
+                                    const SizedBox(height: 12),
+                                    Text(
+                                      l10n.startTypingToSearch,
+                                      textAlign: TextAlign.center,
+                                      style: theme.textTheme.bodyMedium
+                                          ?.copyWith(
+                                            fontSize: 13,
+                                            color: scheme.onSurfaceVariant,
+                                          ),
+                                    ),
+                                  ],
                                 ),
                               ),
-                              const SizedBox(height: 16),
-                              Text(
-                                l10n.startTypingToSearch,
-                                textAlign: TextAlign.center,
-                                style: theme.textTheme.bodyMedium?.copyWith(
-                                  color: scheme.onSurfaceVariant,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+                            ),
+                          );
+                        },
                       )
                     : _results.isEmpty
                     ? Center(
-                        child: Text(
-                          l10n.noSearchResults,
-                          style: theme.textTheme.bodyLarge?.copyWith(
-                            color: scheme.onSurfaceVariant,
+                        child: Padding(
+                          padding: const EdgeInsets.all(20),
+                          child: Text(
+                            l10n.noSearchResults,
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.bodyLarge?.copyWith(
+                              color: scheme.onSurfaceVariant,
+                            ),
                           ),
                         ),
                       )
                     : ListView.separated(
-                        padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
+                        padding: EdgeInsets.fromLTRB(
+                          14,
+                          4,
+                          14,
+                          MediaQuery.paddingOf(context).bottom + 16,
+                        ),
                         itemCount: _results.length,
                         separatorBuilder: (_, _) => const SizedBox(height: 10),
                         itemBuilder: (context, index) {

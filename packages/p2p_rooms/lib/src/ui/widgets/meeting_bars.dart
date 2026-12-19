@@ -89,20 +89,6 @@ class MeetingControlsBar extends StatelessWidget {
               c.isScreenSharing ? labels.stopScreenShare : labels.screenShare,
           onPressed: c.toggleScreenShare,
         ),
-      for (final panel in panels)
-        MeetingIconButton(
-          icon: panel.icon,
-          active: openPanel == panel.id,
-          badgeCount: panel.badge,
-          tooltip: panel.tooltip,
-          onPressed: () => onTogglePanel?.call(panel.id),
-        ),
-      if (f.deviceSettings)
-        MeetingIconButton(
-          icon: scope.icon(MeetingIconKind.devices),
-          tooltip: labels.devices,
-          onPressed: () => showMeetingDevicesSheet(context),
-        ),
       for (final action in actions)
         MeetingIconButton(
           icon: action.icon,
@@ -120,14 +106,14 @@ class MeetingControlsBar extends StatelessWidget {
     ];
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       color: theme.background,
       child: Center(
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           decoration: BoxDecoration(
             color: theme.panel,
-            borderRadius: BorderRadius.circular(30),
+            borderRadius: BorderRadius.circular(26),
             border: Border.all(color: theme.foreground.withValues(alpha: 0.09)),
             boxShadow: [
               BoxShadow(
@@ -137,17 +123,12 @@ class MeetingControlsBar extends StatelessWidget {
               ),
             ],
           ),
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (var i = 0; i < buttons.length; i++) ...[
-                  if (i > 0) SizedBox(width: i == buttons.length - 1 ? 12 : 8),
-                  buttons[i],
-                ],
-              ],
-            ),
+          child: Wrap(
+            alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 7,
+            runSpacing: 7,
+            children: buttons,
           ),
         ),
       ),
@@ -164,6 +145,9 @@ class MeetingTopBar extends StatelessWidget {
     this.title,
     this.leading,
     this.actions = const [],
+    this.panels = const [],
+    this.openPanel,
+    this.onTogglePanel,
   });
 
   /// Meeting title (application data, shown as is).
@@ -174,6 +158,15 @@ class MeetingTopBar extends StatelessWidget {
 
   /// Application buttons at the end.
   final List<MeetingAction> actions;
+
+  /// Side/sheet panels shown in the top bar (ordered: participants, devices, chat).
+  final List<({String id, Widget icon, int badge, String? tooltip})> panels;
+
+  /// Currently open panel id (on wide screens).
+  final String? openPanel;
+
+  /// Called when a panel button is tapped.
+  final ValueChanged<String>? onTogglePanel;
 
   @override
   Widget build(BuildContext context) {
@@ -245,8 +238,21 @@ class MeetingTopBar extends StatelessWidget {
     );
 
     final text = title;
+    final compact = MediaQuery.sizeOf(context).width < 480;
+    final btnSize = compact ? 34.0 : 38.0;
+    final gap = compact ? 5.0 : 8.0;
+    final participantsPanel =
+        panels.where((p) => p.id == 'participants').firstOrNull;
+    final chatPanel = panels.where((p) => p.id == 'chat').firstOrNull;
+    final otherPanels = panels
+        .where((p) => p.id != 'participants' && p.id != 'chat')
+        .toList();
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      padding: EdgeInsets.symmetric(
+        horizontal: compact ? 10 : 16,
+        vertical: 10,
+      ),
       decoration: BoxDecoration(
         color: theme.surface,
         border: Border(
@@ -255,7 +261,7 @@ class MeetingTopBar extends StatelessWidget {
       ),
       child: Row(
         children: [
-          if (leading != null) ...[leading!, const SizedBox(width: 12)],
+          if (leading != null) ...[leading!, const SizedBox(width: 10)],
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -268,7 +274,7 @@ class MeetingTopBar extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: theme.foreground,
-                      fontSize: 16,
+                      fontSize: compact ? 14.5 : 16,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -280,25 +286,65 @@ class MeetingTopBar extends StatelessWidget {
           ),
           if (scope.features.connectionLog) ...[
             MeetingIconButton(
-              size: 38,
+              size: btnSize,
               icon: scope.icon(MeetingIconKind.connectionLog,
-                  color: theme.foreground.withValues(alpha: 0.75), size: 19),
+                  color: theme.foreground.withValues(alpha: 0.75), size: 18),
               tooltip: scope.labels.connectionLog,
               onPressed: () => showMeetingLogsSheet(context),
             ),
-            const SizedBox(width: 8),
+            SizedBox(width: gap),
           ],
           for (final action in actions) ...[
             MeetingIconButton(
-              size: 38,
+              size: btnSize,
               icon: action.icon,
               active: action.active,
               badgeCount: action.badgeCount,
               tooltip: action.tooltip,
               onPressed: action.onPressed,
             ),
-            const SizedBox(width: 8),
+            SizedBox(width: gap),
           ],
+          if (participantsPanel != null) ...[
+            MeetingIconButton(
+              size: btnSize,
+              icon: participantsPanel.icon,
+              active: openPanel == participantsPanel.id,
+              badgeCount: participantsPanel.badge,
+              tooltip: participantsPanel.tooltip,
+              onPressed: () => onTogglePanel?.call(participantsPanel.id),
+            ),
+            SizedBox(width: gap),
+          ],
+          if (scope.features.deviceSettings) ...[
+            MeetingIconButton(
+              size: btnSize,
+              icon: scope.icon(MeetingIconKind.devices, size: 18),
+              tooltip: scope.labels.devices,
+              onPressed: () => showMeetingDevicesSheet(context),
+            ),
+            SizedBox(width: gap),
+          ],
+          for (final panel in otherPanels) ...[
+            MeetingIconButton(
+              size: btnSize,
+              icon: panel.icon,
+              active: openPanel == panel.id,
+              badgeCount: panel.badge,
+              tooltip: panel.tooltip,
+              onPressed: () => onTogglePanel?.call(panel.id),
+            ),
+            SizedBox(width: gap),
+          ],
+          if (chatPanel != null)
+            MeetingIconButton(
+              size: btnSize,
+              icon: chatPanel.icon,
+              active: openPanel == chatPanel.id,
+              badgeCount: chatPanel.badge,
+              tooltip: chatPanel.tooltip,
+              onPressed: () => onTogglePanel?.call(chatPanel.id),
+            ),
         ],
       ),
     );

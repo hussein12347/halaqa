@@ -2479,6 +2479,446 @@ class S {
       args: [],
     );
   }
+
+  /// `Teacher Quran Tools`
+  String get teacherToolsTitle {
+    return Intl.message(
+      'Teacher Quran Tools',
+      name: 'teacherToolsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose the tool for this live session`
+  String get teacherToolsSubtitle {
+    return Intl.message(
+      'Choose the tool for this live session',
+      name: 'teacherToolsSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Student Recitation & Notes`
+  String get teacherRecitationTool {
+    return Intl.message(
+      'Student Recitation & Notes',
+      name: 'teacherRecitationTool',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Track live Tasmee' and save notes in students' Mushaf`
+  String get teacherRecitationToolDesc {
+    return Intl.message(
+      'Track live Tasmee\' and save notes in students\' Mushaf',
+      name: 'teacherRecitationToolDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Interactive Mushaf Board`
+  String get interactiveMushafTool {
+    return Intl.message(
+      'Interactive Mushaf Board',
+      name: 'interactiveMushafTool',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pen, highlighter, eraser & page turns synced to all students`
+  String get interactiveMushafToolDesc {
+    return Intl.message(
+      'Pen, highlighter, eraser & page turns synced to all students',
+      name: 'interactiveMushafToolDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Student`
+  String get selectStudentLabel {
+    return Intl.message(
+      'Student',
+      name: 'selectStudentLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No students joined yet — you can practice locally`
+  String get noStudentsYet {
+    return Intl.message(
+      'No students joined yet — you can practice locally',
+      name: 'noStudentsYet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pen`
+  String get penToolLabel {
+    return Intl.message(
+      'Pen',
+      name: 'penToolLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Highlight`
+  String get highlighterToolLabel {
+    return Intl.message(
+      'Highlight',
+      name: 'highlighterToolLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Eraser`
+  String get eraserToolLabel {
+    return Intl.message(
+      'Eraser',
+      name: 'eraserToolLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Undo`
+  String get undoAction {
+    return Intl.message(
+      'Undo',
+      name: 'undoAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Clear`
+  String get clearPageAction {
+    return Intl.message(
+      'Clear',
+      name: 'clearPageAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fullscreen`
+  String get fullscreenAction {
+    return Intl.message(
+      'Fullscreen',
+      name: 'fullscreenAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Myself (Local)`
+  String get selfPracticeLabel {
+    return Intl.message(
+      'Myself (Local)',
+      name: 'selfPracticeLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bookmark synced to student`
+  String get studentNoteSent {
+    return Intl.message(
+      'Bookmark synced to student',
+      name: 'studentNoteSent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share Interactive PDF`
+  String get sharePdfTool {
+    return Intl.message(
+      'Share Interactive PDF',
+      name: 'sharePdfTool',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick a PDF file to draw, highlight & sync live with students`
+  String get sharePdfToolDesc {
+    return Intl.message(
+      'Pick a PDF file to draw, highlight & sync live with students',
+      name: 'sharePdfToolDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Saved PDFs`
+  String get savedPdfsLibraryTitle {
+    return Intl.message(
+      'Saved PDFs',
+      name: 'savedPdfsLibraryTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open shared PDFs offline anytime`
+  String get savedPdfsLibrarySubtitle {
+    return Intl.message(
+      'Open shared PDFs offline anytime',
+      name: 'savedPdfsLibrarySubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No saved PDFs yet`
+  String get noSavedPdfsYet {
+    return Intl.message(
+      'No saved PDFs yet',
+      name: 'noSavedPdfsYet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `PDFs shared by your teacher will be saved here automatically`
+  String get noSavedPdfsSubtitle {
+    return Intl.message(
+      'PDFs shared by your teacher will be saved here automatically',
+      name: 'noSavedPdfsSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save Annotations`
+  String get saveAnnotationsAction {
+    return Intl.message(
+      'Save Annotations',
+      name: 'saveAnnotationsAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Annotations Saved`
+  String get annotationsSavedBadge {
+    return Intl.message(
+      'Annotations Saved',
+      name: 'annotationsSavedBadge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Teacher annotations saved to this PDF`
+  String get annotationsSavedMessage {
+    return Intl.message(
+      'Teacher annotations saved to this PDF',
+      name: 'annotationsSavedMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Saved annotations removed`
+  String get annotationsRemovedMessage {
+    return Intl.message(
+      'Saved annotations removed',
+      name: 'annotationsRemovedMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Receiving PDF...`
+  String get receivingPdfLabel {
+    return Intl.message(
+      'Receiving PDF...',
+      name: 'receivingPdfLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Opened from local cache`
+  String get pdfCachedMessage {
+    return Intl.message(
+      'Opened from local cache',
+      name: 'pdfCachedMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `PDF saved locally for offline access`
+  String get pdfSavedLocallyMessage {
+    return Intl.message(
+      'PDF saved locally for offline access',
+      name: 'pdfSavedLocallyMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete this PDF from your library?`
+  String get deletePdfConfirm {
+    return Intl.message(
+      'Delete this PDF from your library?',
+      name: 'deletePdfConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open`
+  String get openPdfAction {
+    return Intl.message(
+      'Open',
+      name: 'openPdfAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Redo`
+  String get redoAction {
+    return Intl.message(
+      'Redo',
+      name: 'redoAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share Interactive HTML`
+  String get shareHtmlTool {
+    return Intl.message(
+      'Share Interactive HTML',
+      name: 'shareHtmlTool',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick or reuse an HTML page — scroll & clicks sync live both ways`
+  String get shareHtmlToolDesc {
+    return Intl.message(
+      'Pick or reuse an HTML page — scroll & clicks sync live both ways',
+      name: 'shareHtmlToolDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Saved Files`
+  String get savedLibraryTitle {
+    return Intl.message(
+      'Saved Files',
+      name: 'savedLibraryTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open shared PDFs and HTML pages offline anytime`
+  String get savedLibrarySubtitle {
+    return Intl.message(
+      'Open shared PDFs and HTML pages offline anytime',
+      name: 'savedLibrarySubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `PDFs`
+  String get savedPdfsTab {
+    return Intl.message(
+      'PDFs',
+      name: 'savedPdfsTab',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `HTML Pages`
+  String get savedHtmlsTab {
+    return Intl.message(
+      'HTML Pages',
+      name: 'savedHtmlsTab',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No saved HTML pages yet`
+  String get noSavedHtmlsYet {
+    return Intl.message(
+      'No saved HTML pages yet',
+      name: 'noSavedHtmlsYet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `HTML pages you share or receive will appear here for instant reuse`
+  String get noSavedHtmlsSubtitle {
+    return Intl.message(
+      'HTML pages you share or receive will appear here for instant reuse',
+      name: 'noSavedHtmlsSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick New File`
+  String get pickNewFileAction {
+    return Intl.message(
+      'Pick New File',
+      name: 'pickNewFileAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Previously Used Files`
+  String get savedFilesQuickReuseTitle {
+    return Intl.message(
+      'Previously Used Files',
+      name: 'savedFilesQuickReuseTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Receiving HTML...`
+  String get receivingHtmlLabel {
+    return Intl.message(
+      'Receiving HTML...',
+      name: 'receivingHtmlLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Live Sync Active`
+  String get coBrowsingActiveBadge {
+    return Intl.message(
+      'Live Sync Active',
+      name: 'coBrowsingActiveBadge',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

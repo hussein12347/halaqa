@@ -1555,6 +1555,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please enter a name and select at least one day/date'**
   String get scheduleValidationError;
+
+  /// No description provided for @teacherToolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher Quran Tools'**
+  String get teacherToolsTitle;
+
+  /// No description provided for @teacherToolsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the tool for this live session'**
+  String get teacherToolsSubtitle;
+
+  /// No description provided for @teacherRecitationTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Student Recitation & Notes'**
+  String get teacherRecitationTool;
+
+  /// No description provided for @teacherRecitationToolDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Track live Tasmee\' and save notes in students\' Mushaf'**
+  String get teacherRecitationToolDesc;
+
+  /// No description provided for @interactiveMushafTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Interactive Mushaf Board'**
+  String get interactiveMushafTool;
+
+  /// No description provided for @interactiveMushafToolDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Pen, highlighter, eraser & page turns synced to all students'**
+  String get interactiveMushafToolDesc;
+
+  /// No description provided for @selectStudentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get selectStudentLabel;
+
+  /// No description provided for @noStudentsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No students joined yet — you can practice locally'**
+  String get noStudentsYet;
+
+  /// No description provided for @penToolLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pen'**
+  String get penToolLabel;
+
+  /// No description provided for @highlighterToolLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight'**
+  String get highlighterToolLabel;
+
+  /// No description provided for @eraserToolLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Eraser'**
+  String get eraserToolLabel;
+
+  /// No description provided for @undoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undoAction;
+
+  /// No description provided for @clearPageAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearPageAction;
+
+  /// No description provided for @fullscreenAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Fullscreen'**
+  String get fullscreenAction;
+
+  /// No description provided for @selfPracticeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Myself (Local)'**
+  String get selfPracticeLabel;
+
+  /// No description provided for @studentNoteSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark synced to student'**
+  String get studentNoteSent;
+
+  /// No description provided for @sharePdfTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Interactive PDF'**
+  String get sharePdfTool;
+
+  /// No description provided for @sharePdfToolDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a PDF file to draw, highlight & sync live with students'**
+  String get sharePdfToolDesc;
+
+  /// No description provided for @savedPdfsLibraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved PDFs'**
+  String get savedPdfsLibraryTitle;
+
+  /// No description provided for @savedPdfsLibrarySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open shared PDFs offline anytime'**
+  String get savedPdfsLibrarySubtitle;
+
+  /// No description provided for @noSavedPdfsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved PDFs yet'**
+  String get noSavedPdfsYet;
+
+  /// No description provided for @noSavedPdfsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PDFs shared by your teacher will be saved here automatically'**
+  String get noSavedPdfsSubtitle;
+
+  /// No description provided for @saveAnnotationsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Annotations'**
+  String get saveAnnotationsAction;
+
+  /// No description provided for @annotationsSavedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Annotations Saved'**
+  String get annotationsSavedBadge;
+
+  /// No description provided for @annotationsSavedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher annotations saved to this PDF'**
+  String get annotationsSavedMessage;
+
+  /// No description provided for @annotationsRemovedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved annotations removed'**
+  String get annotationsRemovedMessage;
+
+  /// No description provided for @receivingPdfLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Receiving PDF...'**
+  String get receivingPdfLabel;
+
+  /// No description provided for @pdfCachedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened from local cache'**
+  String get pdfCachedMessage;
+
+  /// No description provided for @pdfSavedLocallyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF saved locally for offline access'**
+  String get pdfSavedLocallyMessage;
+
+  /// No description provided for @deletePdfConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this PDF from your library?'**
+  String get deletePdfConfirm;
+
+  /// No description provided for @openPdfAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openPdfAction;
+
+  /// No description provided for @redoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get redoAction;
+
+  /// No description provided for @shareHtmlTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Interactive HTML'**
+  String get shareHtmlTool;
+
+  /// No description provided for @shareHtmlToolDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick or reuse an HTML page — scroll & clicks sync live both ways'**
+  String get shareHtmlToolDesc;
+
+  /// No description provided for @savedLibraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Files'**
+  String get savedLibraryTitle;
+
+  /// No description provided for @savedLibrarySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open shared PDFs and HTML pages offline anytime'**
+  String get savedLibrarySubtitle;
+
+  /// No description provided for @savedPdfsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'PDFs'**
+  String get savedPdfsTab;
+
+  /// No description provided for @savedHtmlsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'HTML Pages'**
+  String get savedHtmlsTab;
+
+  /// No description provided for @noSavedHtmlsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved HTML pages yet'**
+  String get noSavedHtmlsYet;
+
+  /// No description provided for @noSavedHtmlsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'HTML pages you share or receive will appear here for instant reuse'**
+  String get noSavedHtmlsSubtitle;
+
+  /// No description provided for @pickNewFileAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick New File'**
+  String get pickNewFileAction;
+
+  /// No description provided for @savedFilesQuickReuseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Previously Used Files'**
+  String get savedFilesQuickReuseTitle;
+
+  /// No description provided for @receivingHtmlLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Receiving HTML...'**
+  String get receivingHtmlLabel;
+
+  /// No description provided for @coBrowsingActiveBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Sync Active'**
+  String get coBrowsingActiveBadge;
 }
 
 class _AppLocalizationsDelegate

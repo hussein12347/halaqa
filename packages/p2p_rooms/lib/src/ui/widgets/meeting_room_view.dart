@@ -294,6 +294,21 @@ class _MeetingRoomViewState extends State<MeetingRoomView> {
             title: widget.title,
             leading: widget.leading,
             actions: widget.topBarActions?.call(context, c) ?? const [],
+            panels: [
+              for (final p in panels)
+                (
+                  id: p.id,
+                  icon: p.icon,
+                  badge: p.badgeCount,
+                  tooltip: p.tooltip,
+                ),
+            ],
+            openPanel: wide ? _openPanel : null,
+            onTogglePanel: (id) => _togglePanel(
+              context,
+              panels.firstWhere((p) => p.id == id),
+              wide,
+            ),
           ),
         Expanded(
           child: Row(

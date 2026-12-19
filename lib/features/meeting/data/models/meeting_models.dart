@@ -25,6 +25,10 @@ class MeetingSessionInfo {
   /// Short human-friendly code encoding room ID + password (e.g. `HLQ-7F3A-9B2C`).
   String get shortCode => '$id-$password';
 
+  /// P2P rooms requires passwords with at least 6 characters.
+  String get effectivePassword =>
+      password.length >= 6 ? password : 'hlq_${password}_pw';
+
   /// Compact shareable GitHub Pages link that opens the meeting directly.
   String get shortLink => 'https://hussein12347.github.io/halaqa/?m=$shortCode';
 
@@ -97,6 +101,18 @@ class MeetingSessionInfo {
       title: fallbackTitle,
       password: 'hlq_${token}_pw',
       isHost: false,
+    );
+  }
+
+  /// Preserves the original host role and title when reopening a meeting that
+  /// already exists in local history (e.g. clicking a shared link as the host).
+  MeetingSessionInfo withExistingHistory(MeetingHistoryModel? existing) {
+    if (existing == null) return this;
+    return MeetingSessionInfo(
+      id: id,
+      title: existing.title.trim().isNotEmpty ? existing.title : title,
+      password: password.isNotEmpty ? password : existing.password,
+      isHost: isHost || existing.isHost,
     );
   }
 }

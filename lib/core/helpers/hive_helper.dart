@@ -1,5 +1,7 @@
 import 'package:halaqa/core/constants.dart';
 import 'package:halaqa/features/meeting/data/models/meeting_models.dart';
+import 'package:halaqa/features/meeting/data/models/saved_html_model.dart';
+import 'package:halaqa/features/meeting/data/models/saved_pdf_model.dart';
 import 'package:halaqa/features/quran/data/models/notes_model.dart';
 import 'package:halaqa/features/quran/data/models/tasmee_error_model.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -22,6 +24,12 @@ class HiveHelper {
     if (!Hive.isAdapterRegistered(kMeetingScheduleHiveId)) {
       Hive.registerAdapter(MeetingScheduleModelAdapter());
     }
+    if (!Hive.isAdapterRegistered(kSavedPdfHiveId)) {
+      Hive.registerAdapter(SavedPdfModelAdapter());
+    }
+    if (!Hive.isAdapterRegistered(kSavedHtmlHiveId)) {
+      Hive.registerAdapter(SavedHtmlModelAdapter());
+    }
     if (!Hive.isBoxOpen(kNotesBoxName)) {
       await Hive.openBox<NotesModel>(kNotesBoxName);
     }
@@ -33,6 +41,12 @@ class HiveHelper {
     }
     if (!Hive.isBoxOpen(kMeetingScheduleBoxName)) {
       await Hive.openBox<MeetingScheduleModel>(kMeetingScheduleBoxName);
+    }
+    if (!Hive.isBoxOpen(kSavedPdfBoxName)) {
+      await Hive.openBox<SavedPdfModel>(kSavedPdfBoxName);
+    }
+    if (!Hive.isBoxOpen(kSavedHtmlBoxName)) {
+      await Hive.openBox<SavedHtmlModel>(kSavedHtmlBoxName);
     }
   }
 
@@ -46,6 +60,12 @@ class HiveHelper {
 
   static Box<MeetingScheduleModel> get meetingScheduleBox =>
       Hive.box<MeetingScheduleModel>(kMeetingScheduleBoxName);
+
+  static Box<SavedPdfModel> get savedPdfBox =>
+      Hive.box<SavedPdfModel>(kSavedPdfBoxName);
+
+  static Box<SavedHtmlModel> get savedHtmlBox =>
+      Hive.box<SavedHtmlModel>(kSavedHtmlBoxName);
 
   static Future<void> addNote(NotesModel note) async {
     await notesBox.put(note.id, note);
@@ -124,5 +144,41 @@ class HiveHelper {
 
   static Future<void> deleteMeetingSchedule(String id) async {
     await meetingScheduleBox.delete(id);
+  }
+
+  static Future<void> savePdf(SavedPdfModel item) async {
+    await savedPdfBox.put(item.id, item);
+  }
+
+  static SavedPdfModel? getSavedPdf(String id) {
+    return savedPdfBox.get(id);
+  }
+
+  static List<SavedPdfModel> getAllSavedPdfs() {
+    final items = savedPdfBox.values.toList();
+    items.sort((a, b) => b.savedAt.compareTo(a.savedAt));
+    return items;
+  }
+
+  static Future<void> deleteSavedPdf(String id) async {
+    await savedPdfBox.delete(id);
+  }
+
+  static Future<void> saveHtml(SavedHtmlModel item) async {
+    await savedHtmlBox.put(item.id, item);
+  }
+
+  static SavedHtmlModel? getSavedHtml(String id) {
+    return savedHtmlBox.get(id);
+  }
+
+  static List<SavedHtmlModel> getAllSavedHtmls() {
+    final items = savedHtmlBox.values.toList();
+    items.sort((a, b) => b.savedAt.compareTo(a.savedAt));
+    return items;
+  }
+
+  static Future<void> deleteSavedHtml(String id) async {
+    await savedHtmlBox.delete(id);
   }
 }

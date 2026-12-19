@@ -105,6 +105,8 @@ class QuranTasmeeService extends ChangeNotifier {
   TasmeeReportSummary? _pendingReport;
   final List<TasmeeMistakeItem> _mistakes = [];
 
+  List<TasmeeMistakeItem> get mistakes => List.unmodifiable(_mistakes);
+
   /// Keyed by `"$surah-$ayah-$wordIndex"`.
   final Map<String, WordEvaluationVerdict> _evaluatedWords = {};
   final Map<int, Map<int, List<String>>> _wordsCache = {};

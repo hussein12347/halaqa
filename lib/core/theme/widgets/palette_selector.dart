@@ -26,34 +26,42 @@ class PaletteSelector extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
 
-    final wrap = Center(
-      child: Wrap(
-        alignment: WrapAlignment.center,
-        runAlignment: WrapAlignment.center,
-        spacing: spacing,
-        runSpacing: spacing,
-        children: [
-          for (final palette in controller.palettes)
-            _PaletteSwatch(
-              palette: palette,
-              size: swatchSize,
-              selected: palette == controller.palette,
-              onTap: () => controller.setPalette(palette),
-            ),
-        ],
-      ),
+    final selector = LayoutBuilder(
+      builder: (context, constraints) {
+        final columns = constraints.maxWidth >= 300 ? 5 : 4;
+        final gap = columns == 5 ? 6.0 : 8.0;
+        final itemWidth =
+            (constraints.maxWidth - gap * (columns - 1)) / columns;
+        final effectiveSize = swatchSize.clamp(28.0, 34.0);
+        return Wrap(
+          alignment: WrapAlignment.center,
+          runAlignment: WrapAlignment.center,
+          spacing: gap,
+          runSpacing: gap,
+          children: [
+            for (final palette in controller.palettes)
+              _PaletteSwatch(
+                palette: palette,
+                size: effectiveSize,
+                width: itemWidth,
+                selected: palette == controller.palette,
+                onTap: () => controller.setPalette(palette),
+              ),
+          ],
+        );
+      },
     );
 
-    if (!showSelectedName) return wrap;
+    if (!showSelectedName) return selector;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(
             color: scheme.primaryContainer.withValues(alpha: 0.7),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: scheme.primary.withValues(alpha: 0.25),
             ),
@@ -62,26 +70,27 @@ class PaletteSelector extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: 10,
-                height: 10,
+                width: 8,
+                height: 8,
                 decoration: BoxDecoration(
                   color: scheme.primary,
                   shape: BoxShape.circle,
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               Text(
                 controller.palette.localizedName(context),
-                style: theme.textTheme.labelLarge?.copyWith(
+                style: theme.textTheme.labelMedium?.copyWith(
+                  fontSize: 11.5,
                   color: scheme.onPrimaryContainer,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 16),
-        wrap,
+        const SizedBox(height: 10),
+        selector,
       ],
     );
   }
@@ -91,12 +100,14 @@ class _PaletteSwatch extends StatelessWidget {
   const _PaletteSwatch({
     required this.palette,
     required this.size,
+    required this.width,
     required this.selected,
     required this.onTap,
   });
 
   final AppPalette palette;
   final double size;
+  final double width;
   final bool selected;
   final VoidCallback onTap;
 
@@ -126,22 +137,22 @@ class _PaletteSwatch extends StatelessWidget {
         label: name,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(13),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 220),
             curve: Curves.easeOutCubic,
-            width: 72,
-            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+            width: width,
+            padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
             decoration: BoxDecoration(
               color: selected
                   ? primary.withValues(alpha: 0.12)
-                  : theme.colorScheme.surfaceContainer,
-              borderRadius: BorderRadius.circular(16),
+                  : theme.colorScheme.surfaceContainer.withValues(alpha: 0.55),
+              borderRadius: BorderRadius.circular(13),
               border: Border.all(
                 color: selected
                     ? primary
                     : theme.colorScheme.outlineVariant.withValues(alpha: 0.35),
-                width: selected ? 1.8 : 1,
+                width: selected ? 1.5 : 1,
               ),
             ),
             child: Column(
@@ -151,12 +162,12 @@ class _PaletteSwatch extends StatelessWidget {
                   duration: const Duration(milliseconds: 220),
                   width: size,
                   height: size,
-                  padding: const EdgeInsets.all(3),
+                  padding: const EdgeInsets.all(2),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
                       color: selected ? primary : Colors.transparent,
-                      width: 2,
+                      width: 1.6,
                     ),
                   ),
                   child: Container(
@@ -171,23 +182,25 @@ class _PaletteSwatch extends StatelessWidget {
                       boxShadow: [
                         BoxShadow(
                           color: primary.withValues(alpha: selected ? 0.35 : 0.18),
-                          blurRadius: selected ? 10 : 4,
+                          blurRadius: selected ? 8 : 4,
                           offset: const Offset(0, 2),
                         ),
                       ],
                     ),
                     child: selected
-                        ? Icon(Icons.check_rounded, color: onColor, size: 20)
+                        ? Icon(Icons.check_rounded, color: onColor, size: 14)
                         : null,
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 4),
                 Text(
                   name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.labelSmall?.copyWith(
+                    fontSize: 9.5,
+                    height: 1.1,
                     color: selected
                         ? theme.colorScheme.onSurface
                         : theme.colorScheme.onSurfaceVariant,

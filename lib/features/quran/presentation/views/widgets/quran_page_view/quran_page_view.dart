@@ -91,6 +91,9 @@ class _QuranPageContentState extends State<_QuranPageContent> {
   @override
   void initState() {
     super.initState();
+    unawaited(
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky),
+    );
     controller = PageController(initialPage: widget.initialPageIndex);
     _audio.addListener(_onAudioChanged);
     _tasmee.addListener(_onTasmeeChanged);
@@ -193,6 +196,7 @@ class _QuranPageContentState extends State<_QuranPageContent> {
 
   @override
   void dispose() {
+    unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
     _searchHighlightTimer?.cancel();
     _audio.removeListener(_onAudioChanged);
     _tasmee.removeListener(_onTasmeeChanged);
@@ -411,14 +415,14 @@ class _QuranPageContentState extends State<_QuranPageContent> {
             ),
             if (_tasmee.isActive)
               const Positioned(
-                bottom: 15,
+                bottom: 8,
                 left: 10,
                 right: 10,
                 child: TasmeeActiveBar(),
               )
             else if (isShowBottomBar)
               Positioned(
-                bottom: 15,
+                bottom: 8,
                 left: 10,
                 right: 10,
                 child: QuranGlassesBottomBar(

@@ -19,13 +19,17 @@ class LanguageSelector extends StatelessWidget {
       runSpacing: spacing,
       children: [
         ChoiceChip(
-          avatar: const Icon(Icons.phone_android_rounded, size: 18),
+          visualDensity: VisualDensity.compact,
+          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          avatar: const Icon(Icons.phone_android_rounded, size: 16),
           label: Text(s.themeLanguageSystem),
           selected: controller.locale == null,
           onSelected: (_) => controller.setLocale(null),
         ),
         for (final language in controller.languages)
           ChoiceChip(
+            visualDensity: VisualDensity.compact,
+            materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
             label: Text(language.nativeName),
             selected: controller.language == language,
             onSelected: (_) => controller.setLocale(language.locale),

@@ -34,23 +34,23 @@ class SettingsView extends StatelessWidget {
         constraints: const BoxConstraints(maxWidth: 920),
         child: ListView(
           padding: EdgeInsets.fromLTRB(
-            20,
-            24,
-            20,
+            14,
+            12,
+            14,
             MediaQuery.paddingOf(context).bottom > 0
-                ? MediaQuery.paddingOf(context).bottom + 16
-                : 24,
+                ? MediaQuery.paddingOf(context).bottom + 12
+                : 16,
           ),
           children: [
             SettingsHeader(
               title: s.settingsTitle,
               subtitle: s.settingsSubtitle,
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 12),
 
             // Mushaf, Reciter & Offline Audio Section (Quick Access)
             const _QuranAndAudioSectionCard(),
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
 
             // Appearance Section
             SectionCard(
@@ -61,16 +61,16 @@ class SettingsView extends StatelessWidget {
                   label: s.themeModeTitle,
                   child: const ThemeModeSelector(),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 14),
                 LabeledControl(
                   label: s.themeColorTitle,
                   child: const PaletteSelector(),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
                 const AmoledSwitchTile(),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
 
             // Typography & Language Section
             SectionCard(
@@ -81,14 +81,14 @@ class SettingsView extends StatelessWidget {
                   label: s.themeFontTitle,
                   child: const FontSelector(),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 14),
                 LabeledControl(
                   label: s.themeLanguageTitle,
                   child: const LanguageSelector(),
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
 
             // About & Reset Section
             SectionCard(
@@ -99,10 +99,10 @@ class SettingsView extends StatelessWidget {
                   children: [
                     SvgPicture.asset(
                       AppAssets.appIcon,
-                      width: 50,
-                      height: 50,
+                      width: 40,
+                      height: 40,
                     ),
-                    const SizedBox(width: 16),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -110,12 +110,15 @@ class SettingsView extends StatelessWidget {
                           Text(
                             s.appName,
                             style: theme.textTheme.titleMedium?.copyWith(
+                              fontSize: 15,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
-                          const SizedBox(height: 2),
+                          const SizedBox(height: 1),
                           Text(
                             s.appTagline,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: scheme.onSurfaceVariant,
                             ),
@@ -123,18 +126,20 @@ class SettingsView extends StatelessWidget {
                         ],
                       ),
                     ),
+                    const SizedBox(width: 6),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 5,
+                        horizontal: 8,
+                        vertical: 4,
                       ),
                       decoration: BoxDecoration(
                         color: scheme.primaryContainer,
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(16),
                       ),
                       child: Text(
                         '${s.settingsVersionLabel} 1.0.0',
                         style: theme.textTheme.labelSmall?.copyWith(
+                          fontSize: 10,
                           color: scheme.onPrimaryContainer,
                           fontWeight: FontWeight.w600,
                         ),
@@ -142,19 +147,19 @@ class SettingsView extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
                 Divider(
                   height: 1,
                   color: scheme.outlineVariant.withValues(alpha: 0.4),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 6),
                 const Align(
                   alignment: AlignmentDirectional.centerEnd,
                   child: ResetThemeButton(),
                 ),
               ],
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 16),
           ],
         ),
       ),
@@ -225,23 +230,24 @@ class _QuranAndAudioSectionCardState extends State<_QuranAndAudioSectionCard> {
             Container(
               decoration: BoxDecoration(
                 color: scheme.surfaceContainerHighest.withValues(alpha: 0.35),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(14),
               ),
               child: SwitchListTile(
+                dense: true,
                 contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 4,
+                  horizontal: 10,
+                  vertical: 0,
                 ),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(14),
                 ),
                 secondary: Container(
-                  width: 42,
-                  height: 42,
-                  padding: const EdgeInsets.all(9),
+                  width: 36,
+                  height: 36,
+                  padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
                     color: scheme.primary.withValues(alpha: 0.14),
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   child: SvgPicture.asset(
                     AppAssets.tajweedPaletteSvg,
@@ -254,6 +260,7 @@ class _QuranAndAudioSectionCardState extends State<_QuranAndAudioSectionCard> {
                 title: Text(
                   s.tajweedColoringTitle,
                   style: theme.textTheme.titleSmall?.copyWith(
+                    fontSize: 13.5,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -270,23 +277,23 @@ class _QuranAndAudioSectionCardState extends State<_QuranAndAudioSectionCard> {
                 },
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
 
             // Default Reciter selector
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
                 color: scheme.surfaceContainerHighest.withValues(alpha: 0.35),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(14),
               ),
               child: Row(
                 children: [
                   CircleAvatar(
-                    radius: 21,
+                    radius: 17,
                     backgroundImage: AssetImage(selectedReciter.imageAsset),
                     backgroundColor: scheme.primary.withValues(alpha: 0.14),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: DropdownButtonHideUnderline(
                       child: DropdownButton<ReciterModel>(
@@ -301,7 +308,7 @@ class _QuranAndAudioSectionCardState extends State<_QuranAndAudioSectionCard> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 13.5,
+                                fontSize: 12.5,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -316,44 +323,47 @@ class _QuranAndAudioSectionCardState extends State<_QuranAndAudioSectionCard> {
                 ],
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
 
             // Offline Audio Downloads tile
             Container(
               decoration: BoxDecoration(
                 color: scheme.surfaceContainerHighest.withValues(alpha: 0.35),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(14),
               ),
               child: ListTile(
+                dense: true,
                 contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 6,
+                  horizontal: 10,
+                  vertical: 2,
                 ),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(14),
                 ),
                 leading: Container(
-                  width: 42,
-                  height: 42,
+                  width: 36,
+                  height: 36,
                   decoration: BoxDecoration(
                     color: scheme.primary.withValues(alpha: 0.14),
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(
                     Icons.cloud_download_rounded,
+                    size: 20,
                     color: scheme.primary,
                   ),
                 ),
                 title: Text(
                   s.manageAudioDownloadsTitle,
                   style: theme.textTheme.titleSmall?.copyWith(
+                    fontSize: 13.5,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 subtitle: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 1),
                     Text(
                       downloadSubtitle,
                       style: theme.textTheme.bodySmall?.copyWith(
@@ -361,7 +371,7 @@ class _QuranAndAudioSectionCardState extends State<_QuranAndAudioSectionCard> {
                       ),
                     ),
                     if (isDownloading || isPaused) ...[
-                      const SizedBox(height: 6),
+                      const SizedBox(height: 5),
                       ClipRRect(
                         borderRadius: BorderRadius.circular(4),
                         child: LinearProgressIndicator(
@@ -377,12 +387,24 @@ class _QuranAndAudioSectionCardState extends State<_QuranAndAudioSectionCard> {
                   children: [
                     if (isDownloading)
                       IconButton(
+                        visualDensity: VisualDensity.compact,
+                        constraints: const BoxConstraints(
+                          minWidth: 34,
+                          minHeight: 34,
+                        ),
+                        padding: EdgeInsets.zero,
                         tooltip: s.pauseAction,
                         icon: const Icon(Icons.pause_circle_outline_rounded),
                         onPressed: downloadService.pauseDownload,
                       )
                     else if (isPaused)
                       IconButton(
+                        visualDensity: VisualDensity.compact,
+                        constraints: const BoxConstraints(
+                          minWidth: 34,
+                          minHeight: 34,
+                        ),
+                        padding: EdgeInsets.zero,
                         tooltip: s.resumeAction,
                         icon: Icon(
                           Icons.play_circle_outline_rounded,
@@ -392,7 +414,7 @@ class _QuranAndAudioSectionCardState extends State<_QuranAndAudioSectionCard> {
                       ),
                     Icon(
                       Icons.arrow_forward_ios_rounded,
-                      size: 16,
+                      size: 15,
                       color: scheme.primary,
                     ),
                   ],

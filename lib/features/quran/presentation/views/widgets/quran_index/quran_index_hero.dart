@@ -35,14 +35,14 @@ class QuranIndexHero extends StatelessWidget {
     final displayPage = formatQuranDigits(pageNumber, isArabic: isArabicUi);
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+      padding: const EdgeInsets.fromLTRB(14, 8, 14, 2),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(20),
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(26),
+              borderRadius: BorderRadius.circular(20),
               gradient: LinearGradient(
                 begin: AlignmentDirectional.topStart,
                 end: AlignmentDirectional.bottomEnd,
@@ -105,8 +105,8 @@ class QuranIndexHero extends StatelessWidget {
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 18,
+                    horizontal: 14,
+                    vertical: 12,
                   ),
                   child: Row(
                     children: [
@@ -117,13 +117,13 @@ class QuranIndexHero extends StatelessWidget {
                           children: [
                             Container(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 4,
+                                horizontal: 8,
+                                vertical: 3,
                               ),
                               decoration: AppGlassStyle.pillDecoration(
                                 context,
                                 active: true,
-                                radius: 16,
+                                radius: 14,
                               ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
@@ -131,13 +131,14 @@ class QuranIndexHero extends StatelessWidget {
                                   Icon(
                                     Icons.menu_book_rounded,
                                     color: scheme.primary,
-                                    size: 15,
+                                    size: 14,
                                   ),
-                                  const SizedBox(width: 6),
+                                  const SizedBox(width: 5),
                                   Text(
                                     isArabicUi ? 'آخر قراءة' : 'Last Read',
                                     style:
                                         theme.textTheme.labelMedium?.copyWith(
+                                      fontSize: 11,
                                       color: scheme.primary,
                                       fontWeight: FontWeight.w700,
                                     ),
@@ -145,44 +146,50 @@ class QuranIndexHero extends StatelessWidget {
                                 ],
                               ),
                             ),
-                            const SizedBox(height: 12),
+                            const SizedBox(height: 8),
                             Text(
                               isArabicUi ? 'سورة $surahName' : surahName,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: theme.textTheme.headlineSmall?.copyWith(
+                                fontSize: 20,
                                 color: scheme.onSurface,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
-                            const SizedBox(height: 12),
+                            const SizedBox(height: 8),
                             Container(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 14,
-                                vertical: 7,
+                                horizontal: 10,
+                                vertical: 5,
                               ),
                               decoration: AppGlassStyle.pillDecoration(
                                 context,
                                 active: true,
-                                radius: 22,
+                                radius: 18,
                               ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Text(
-                                    isArabicUi
-                                        ? 'صفحة $displayPage • متابعة القراءة'
-                                        : 'Page $displayPage • Continue',
-                                    style:
-                                        theme.textTheme.labelMedium?.copyWith(
-                                      color: scheme.primary,
-                                      fontWeight: FontWeight.w700,
+                                  Flexible(
+                                    child: Text(
+                                      isArabicUi
+                                          ? 'صفحة $displayPage • متابعة القراءة'
+                                          : 'Page $displayPage • Continue',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: theme.textTheme.labelMedium
+                                          ?.copyWith(
+                                            fontSize: 11.5,
+                                            color: scheme.primary,
+                                            fontWeight: FontWeight.w700,
+                                          ),
                                     ),
                                   ),
-                                  const SizedBox(width: 6),
+                                  const SizedBox(width: 5),
                                   Icon(
                                     Icons.arrow_forward_rounded,
-                                    size: 16,
+                                    size: 15,
                                     color: scheme.primary,
                                   ),
                                 ],
@@ -191,11 +198,11 @@ class QuranIndexHero extends StatelessWidget {
                           ],
                         ),
                       ),
-                      const SizedBox(width: 12),
+                      const SizedBox(width: 8),
                       Image.asset(
                         AppAssets.mushafPng,
-                        width: 96,
-                        height: 96,
+                        width: 78,
+                        height: 78,
                         fit: BoxFit.contain,
                       ),
                     ],

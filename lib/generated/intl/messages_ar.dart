@@ -68,6 +68,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("إضافة إلى المفضلة"),
         "allErrorsSavedMessage":
             MessageLookupByLibrary.simpleMessage("تم حفظ جميع الأخطاء"),
+        "annotationsRemovedMessage":
+            MessageLookupByLibrary.simpleMessage("تم إلغاء حفظ التفاعل"),
+        "annotationsSavedBadge":
+            MessageLookupByLibrary.simpleMessage("التفاعل محفوظ"),
+        "annotationsSavedMessage": MessageLookupByLibrary.simpleMessage(
+            "تم حفظ تفاعل المعلم على ملف الـ PDF"),
         "appName": MessageLookupByLibrary.simpleMessage("حلقة"),
         "appTagline": MessageLookupByLibrary.simpleMessage(
             "رفيقك لتلاوة القرآن الكريم وتدارسه"),
@@ -81,9 +87,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "back": MessageLookupByLibrary.simpleMessage("رجوع"),
         "cameraLabel": MessageLookupByLibrary.simpleMessage("الكاميرا"),
         "cancelAction": MessageLookupByLibrary.simpleMessage("إلغاء"),
+        "clearPageAction": MessageLookupByLibrary.simpleMessage("مسح"),
         "closeAction": MessageLookupByLibrary.simpleMessage("إغلاق"),
         "closeMushafAction":
             MessageLookupByLibrary.simpleMessage("إغلاق المصحف"),
+        "coBrowsingActiveBadge":
+            MessageLookupByLibrary.simpleMessage("تفاعل مشترك مباشر"),
         "confirmDeleteAllErrors":
             MessageLookupByLibrary.simpleMessage("حذف جميع الأخطاء المحفوظة؟"),
         "confirmDeleteAllNotes": MessageLookupByLibrary.simpleMessage(
@@ -103,6 +112,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "customValue": MessageLookupByLibrary.simpleMessage("قيمة مخصصة"),
         "deleteAction": MessageLookupByLibrary.simpleMessage("حذف"),
         "deleteAllAction": MessageLookupByLibrary.simpleMessage("حذف الكل"),
+        "deletePdfConfirm": MessageLookupByLibrary.simpleMessage(
+            "حذف ملف الـ PDF هذا من المكتبة؟"),
         "downloadFullQuran":
             MessageLookupByLibrary.simpleMessage("تنزيل القرآن كاملاً"),
         "downloadSurahAction":
@@ -115,6 +126,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("الترجمة الإنجليزية"),
         "enterAyahRangeHint": m3,
         "enterDisplayNameHint": MessageLookupByLibrary.simpleMessage("اسمك"),
+        "eraserToolLabel": MessageLookupByLibrary.simpleMessage("أستيكة"),
         "errorDeletedMessage":
             MessageLookupByLibrary.simpleMessage("تم حذف الخطأ"),
         "errorDetailsLabel":
@@ -122,6 +134,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "errorSavedMessage":
             MessageLookupByLibrary.simpleMessage("تم حفظ الخطأ"),
         "exampleHint": m4,
+        "fullscreenAction": MessageLookupByLibrary.simpleMessage("ملء الشاشة"),
         "goAction": MessageLookupByLibrary.simpleMessage("انتقال"),
         "goToPageTitle":
             MessageLookupByLibrary.simpleMessage("الانتقال إلى صفحة"),
@@ -130,7 +143,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("إخفاء الكلمات"),
         "hideWordsSubtitle": MessageLookupByLibrary.simpleMessage(
             "إخفاء الكلمات حتى تقوم بتلاوتها"),
+        "highlighterToolLabel": MessageLookupByLibrary.simpleMessage("تظليل"),
         "hostBadge": MessageLookupByLibrary.simpleMessage("مضيف"),
+        "interactiveMushafTool":
+            MessageLookupByLibrary.simpleMessage("الشرح التفاعلي على المصحف"),
+        "interactiveMushafToolDesc": MessageLookupByLibrary.simpleMessage(
+            "قلم وتظليل وأستيكة وتقليب الصفحات — يُعرض مباشرة للجميع"),
         "invalidMeetingLink": MessageLookupByLibrary.simpleMessage(
             "أدخل رابط أو كود ميتنج صحيحاً"),
         "joinMeetingAction":
@@ -170,12 +188,22 @@ class MessageLookup extends MessageLookupByLibrary {
             "اضغط على أي كلمة ملونة أثناء التسميع أو احفظها من التقرير"),
         "noSavedErrorsYet":
             MessageLookupByLibrary.simpleMessage("لا توجد أخطاء محفوظة بعد"),
+        "noSavedHtmlsSubtitle": MessageLookupByLibrary.simpleMessage(
+            "الصفحات التي تشاركها أو تستلمها تُحفظ هنا لإعادة استخدامها فوراً"),
+        "noSavedHtmlsYet": MessageLookupByLibrary.simpleMessage(
+            "لا توجد صفحات HTML محفوظة بعد"),
+        "noSavedPdfsSubtitle": MessageLookupByLibrary.simpleMessage(
+            "الملفات التي يشاركها المعلم تُحفظ هنا تلقائياً لفتحها في أي وقت"),
+        "noSavedPdfsYet": MessageLookupByLibrary.simpleMessage(
+            "لا توجد ملفات PDF محفوظة بعد"),
         "noScheduledMeetings":
             MessageLookupByLibrary.simpleMessage("لا توجد مواعيد مجدولة"),
         "noScheduledMeetingsSubtitle": MessageLookupByLibrary.simpleMessage(
             "أضف جدولاً أسبوعياً أو شهرياً أو بأيام محددة في السنة"),
         "noSearchResults": MessageLookupByLibrary.simpleMessage(
             "لم يتم العثور على آيات مطابقة"),
+        "noStudentsYet": MessageLookupByLibrary.simpleMessage(
+            "لم ينضم طلاب بعد — يمكنك التجربة محلياً"),
         "noneOption": MessageLookupByLibrary.simpleMessage("بدون"),
         "notRecitedLabel": MessageLookupByLibrary.simpleMessage("لم تُنطق"),
         "noteContentHint": MessageLookupByLibrary.simpleMessage(
@@ -191,6 +219,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "notesTitle": MessageLookupByLibrary.simpleMessage("العلامات المرجعية"),
         "offOption": MessageLookupByLibrary.simpleMessage("إيقاف"),
         "openInMushaf": MessageLookupByLibrary.simpleMessage("فتح في المصحف"),
+        "openPdfAction": MessageLookupByLibrary.simpleMessage("فتح"),
         "pauseAction": MessageLookupByLibrary.simpleMessage("إيقاف مؤقت"),
         "pauseBetweenAyahs":
             MessageLookupByLibrary.simpleMessage("الفاصل بين الآيات"),
@@ -199,6 +228,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "pauseSecondsTitle":
             MessageLookupByLibrary.simpleMessage("الفاصل بالثواني"),
         "pausedReciter": m5,
+        "pdfCachedMessage":
+            MessageLookupByLibrary.simpleMessage("تم الفتح من النسخة المحفوظة"),
+        "pdfSavedLocallyMessage": MessageLookupByLibrary.simpleMessage(
+            "تم حفظ الملف محلياً لفتحه في أي وقت"),
+        "penToolLabel": MessageLookupByLibrary.simpleMessage("قلم"),
+        "pickNewFileAction":
+            MessageLookupByLibrary.simpleMessage("اختيار ملف جديد"),
         "pickTimeLabel": MessageLookupByLibrary.simpleMessage("الوقت"),
         "playAyah": MessageLookupByLibrary.simpleMessage("تشغيل الآية"),
         "playRecitation": MessageLookupByLibrary.simpleMessage("تشغيل التلاوة"),
@@ -234,6 +270,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "rangeFrom": MessageLookupByLibrary.simpleMessage("من"),
         "rangeRepeat": MessageLookupByLibrary.simpleMessage("تكرار المقطع"),
         "rangeTo": MessageLookupByLibrary.simpleMessage("إلى"),
+        "receivingHtmlLabel":
+            MessageLookupByLibrary.simpleMessage("جاري استلام الصفحة..."),
+        "receivingPdfLabel":
+            MessageLookupByLibrary.simpleMessage("جاري استلام الملف..."),
         "recitation": MessageLookupByLibrary.simpleMessage("تسميع"),
         "recitationAudioDownloadsTitle":
             MessageLookupByLibrary.simpleMessage("تنزيل صوت التلاوات"),
@@ -243,18 +283,33 @@ class MessageLookup extends MessageLookupByLibrary {
         "recurrenceWeekly": MessageLookupByLibrary.simpleMessage("أسبوعي"),
         "recurrenceYearlyDates":
             MessageLookupByLibrary.simpleMessage("أيام محددة في السنة"),
+        "redoAction": MessageLookupByLibrary.simpleMessage("استرجاع"),
         "rejoinAction": MessageLookupByLibrary.simpleMessage("إعادة الدخول"),
         "resumeAction": MessageLookupByLibrary.simpleMessage("استئناف"),
         "resumeHoldSettings": MessageLookupByLibrary.simpleMessage(
             "استئناف (اضغط مطولاً للإعدادات)"),
         "saveAllErrorsAction":
             MessageLookupByLibrary.simpleMessage("حفظ كل الأخطاء"),
+        "saveAnnotationsAction":
+            MessageLookupByLibrary.simpleMessage("حفظ التفاعل"),
         "saveErrorAction": MessageLookupByLibrary.simpleMessage("حفظ الخطأ"),
         "saveNoteAction": MessageLookupByLibrary.simpleMessage("حفظ العلامة"),
         "saveScheduleAction":
             MessageLookupByLibrary.simpleMessage("حفظ في الجدول"),
         "savedErrorsTab":
             MessageLookupByLibrary.simpleMessage("الأخطاء المحفوظة"),
+        "savedFilesQuickReuseTitle":
+            MessageLookupByLibrary.simpleMessage("الملفات المستخدمة سابقاً"),
+        "savedHtmlsTab": MessageLookupByLibrary.simpleMessage("صفحات HTML"),
+        "savedLibrarySubtitle": MessageLookupByLibrary.simpleMessage(
+            "افتح ملفات PDF وصفحات HTML المشتركة في أي وقت"),
+        "savedLibraryTitle":
+            MessageLookupByLibrary.simpleMessage("الملفات المحفوظة"),
+        "savedPdfsLibrarySubtitle": MessageLookupByLibrary.simpleMessage(
+            "افتح الملفات المشتركة في أي وقت بدون إنترنت"),
+        "savedPdfsLibraryTitle":
+            MessageLookupByLibrary.simpleMessage("ملفات PDF المحفوظة"),
+        "savedPdfsTab": MessageLookupByLibrary.simpleMessage("ملفات PDF"),
         "scheduleValidationError": MessageLookupByLibrary.simpleMessage(
             "يرجى إدخال الاسم واختيار يوم أو تاريخ واحد على الأقل"),
         "searchAyahHint": MessageLookupByLibrary.simpleMessage(
@@ -269,10 +324,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "selectMonthDaysLabel":
             MessageLookupByLibrary.simpleMessage("اختر أيام الشهر"),
         "selectReciter": MessageLookupByLibrary.simpleMessage("اختر القارئ"),
+        "selectStudentLabel": MessageLookupByLibrary.simpleMessage("الطالب"),
         "selectWeekdaysLabel":
             MessageLookupByLibrary.simpleMessage("اختر أيام الأسبوع"),
         "selectYearDatesLabel":
             MessageLookupByLibrary.simpleMessage("اختر تواريخ في السنة"),
+        "selfPracticeLabel":
+            MessageLookupByLibrary.simpleMessage("نفسي (محلي)"),
         "settingsAboutSection":
             MessageLookupByLibrary.simpleMessage("حول التطبيق"),
         "settingsAppearanceSection":
@@ -283,6 +341,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "settingsTypographySection":
             MessageLookupByLibrary.simpleMessage("الخطوط واللغة"),
         "settingsVersionLabel": MessageLookupByLibrary.simpleMessage("الإصدار"),
+        "shareHtmlTool":
+            MessageLookupByLibrary.simpleMessage("مشاركة صفحة HTML تفاعلية"),
+        "shareHtmlToolDesc": MessageLookupByLibrary.simpleMessage(
+            "اختر ملف HTML أو أعد استخدام المحفوظ — التمرير والضغط يتزامن للطرفين"),
+        "sharePdfTool":
+            MessageLookupByLibrary.simpleMessage("مشاركة ملف PDF تفاعلي"),
+        "sharePdfToolDesc": MessageLookupByLibrary.simpleMessage(
+            "اختر ملف PDF للشرح والرسم والتظليل ومزامنته مع الطلاب"),
         "shortLinkCopied":
             MessageLookupByLibrary.simpleMessage("تم نسخ رابط الميتنج المختصر"),
         "showWordsAction":
@@ -300,6 +366,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "اكتب أي كلمة من القرآن أو اضغط على الميكروفون للبحث بالصوت"),
         "stopAction": MessageLookupByLibrary.simpleMessage("إيقاف"),
         "stopRecitation": MessageLookupByLibrary.simpleMessage("إيقاف التلاوة"),
+        "studentNoteSent": MessageLookupByLibrary.simpleMessage(
+            "تم إرسال العلامة المرجعية للطالب"),
         "surahName": m15,
         "tadabburAndAction":
             MessageLookupByLibrary.simpleMessage("التدبر والعمل"),
@@ -348,6 +416,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "tasmeeSkippedWordLabel":
             MessageLookupByLibrary.simpleMessage("كلمة متخطاة / غير مطابقة"),
         "tasmeeTajweedWarnings": MessageLookupByLibrary.simpleMessage("تجويد"),
+        "teacherRecitationTool": MessageLookupByLibrary.simpleMessage(
+            "تتبع تسميع الطالب والملاحظات"),
+        "teacherRecitationToolDesc": MessageLookupByLibrary.simpleMessage(
+            "متابعة التسميع المباشر وحفظ العلامات المرجعية في مصحف الطلاب"),
+        "teacherToolsSubtitle": MessageLookupByLibrary.simpleMessage(
+            "اختر الأداة المناسبة للجلسة الحالية"),
+        "teacherToolsTitle":
+            MessageLookupByLibrary.simpleMessage("أدوات المعلم القرآنية"),
         "themeAmoledSubtitle": MessageLookupByLibrary.simpleMessage(
             "خلفية سوداء بالكامل في الوضع الداكن"),
         "themeAmoledTitle": MessageLookupByLibrary.simpleMessage(
@@ -393,6 +469,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "themeToggleTooltip":
             MessageLookupByLibrary.simpleMessage("التبديل بين الفاتح والداكن"),
         "translationTab": MessageLookupByLibrary.simpleMessage("الترجمة"),
+        "undoAction": MessageLookupByLibrary.simpleMessage("تراجع"),
         "updateNoteAction":
             MessageLookupByLibrary.simpleMessage("تحديث العلامة"),
         "verseRepeat": MessageLookupByLibrary.simpleMessage("تكرار الآية"),

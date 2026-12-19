@@ -77,8 +77,9 @@ class TasmeeReportDialog extends StatelessWidget {
         ),
         child: GlassSurface(
           radius: 28,
-          blurSigma: 8,
-          tintOpacity: 1.05,
+          blurSigma: 10,
+          tintOpacity: 1.35,
+          useGradient: false,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -550,23 +551,33 @@ class _ReportStatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
+    final textColor = isDark
+        ? (Color.lerp(color, Colors.white, 0.25) ?? color)
+        : (Color.lerp(color, Colors.black, 0.32) ?? color);
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.09),
+        color: Color.alphaBlend(
+          color.withValues(alpha: isDark ? 0.14 : 0.10),
+          scheme.surface.withValues(alpha: isDark ? 0.55 : 0.85),
+        ),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: color.withValues(alpha: 0.24)),
+        border: Border.all(color: color.withValues(alpha: 0.32)),
       ),
       child: Column(
         children: [
-          Icon(icon, size: 20, color: color),
+          Icon(icon, size: 20, color: textColor),
           const SizedBox(height: 5),
           Text(
             '$count',
             style: TextStyle(
               fontSize: 19,
               fontWeight: FontWeight.w800,
-              color: color,
+              color: textColor,
             ),
           ),
           Text(
@@ -575,8 +586,8 @@ class _ReportStatCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: 11.5,
-              fontWeight: FontWeight.w600,
-              color: color,
+              fontWeight: FontWeight.w700,
+              color: textColor,
             ),
           ),
         ],

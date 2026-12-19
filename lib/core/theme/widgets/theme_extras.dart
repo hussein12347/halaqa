@@ -13,9 +13,23 @@ class AmoledSwitchTile extends StatelessWidget {
     final s = S.of(context);
 
     return Card(
+      margin: EdgeInsets.zero,
       child: SwitchListTile(
-        title: Text(s.themeAmoledTitle),
-        subtitle: Text(s.themeAmoledSubtitle),
+        dense: true,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
+        title: Text(
+          s.themeAmoledTitle,
+          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+            fontSize: 13.5,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        subtitle: Text(
+          s.themeAmoledSubtitle,
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        ),
         value: controller.amoled,
         onChanged: controller.setAmoled,
       ),

@@ -137,43 +137,53 @@ class QuranTopBarWidget extends StatelessWidget {
           final juzDisplay =
               isArabic ? _toArabicNumber(data.juz) : '${data.juz}';
 
-          return Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          return Stack(
+            alignment: Alignment.center,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Text(
-                    surahName,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
+                    children: [
+                      Text(
+                        surahName,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontSize: 13.5,
+                          height: 1.15,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      Text(
+                        ' - ${S.of(context).quranJuzLabel(juzDisplay)}',
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          fontSize: 11,
+                          height: 1.15,
+                          color: theme.hintColor,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
                   ),
-                  Text(
-                    S.of(context).quranJuzLabel(juzDisplay),
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: theme.hintColor,
+                  SvgPicture.asset(
+                    pageNumber % 2 == 0
+                        ? AppAssets.pageLeftSvg
+                        : AppAssets.pageRightSvg,
+                    colorFilter: ColorFilter.mode(
+                      isDark ? Colors.white : Colors.black,
+                      BlendMode.srcIn,
                     ),
+                    height: 22,
                   ),
                 ],
               ),
-              const Spacer(),
               _QuranPageCounterWidget(
                 pageNumber: pageNumber,
                 pageController: pageController,
                 hizbText: isArabic ? data.hizbAr : data.hizbEn,
-              ),
-              const Spacer(),
-              SvgPicture.asset(
-                pageNumber % 2 == 0
-                    ? AppAssets.pageLeftSvg
-                    : AppAssets.pageRightSvg,
-                colorFilter: ColorFilter.mode(
-                  isDark ? Colors.white : Colors.black,
-                  BlendMode.srcIn,
-                ),
-                height: 30,
               ),
             ],
           );
@@ -216,12 +226,13 @@ class _QuranPageCounterWidget extends StatelessWidget {
                       : AppAssets.mainPageNumNoPng,
                   fit: BoxFit.fill,
                   gaplessPlayback: true,
-                  width: 60,
-                  height: 25,
+                  width: 52,
+                  height: 22,
                 ),
                 Text(
                   pageText,
                   style: theme.textTheme.labelMedium?.copyWith(
+                    fontSize: 11,
                     color: textColor,
                     fontWeight: FontWeight.w600,
                   ),
@@ -229,8 +240,8 @@ class _QuranPageCounterWidget extends StatelessWidget {
               ],
             )
           : SizedBox(
-              height: 30,
-              width: 150,
+              height: 26,
+              width: 134,
               child: Stack(
                 alignment: Alignment.center,
                 children: [
@@ -240,8 +251,8 @@ class _QuranPageCounterWidget extends StatelessWidget {
                         : AppAssets.mainPageNumPng,
                     fit: BoxFit.fill,
                     gaplessPlayback: true,
-                    width: 150,
-                    height: 30,
+                    width: 134,
+                    height: 26,
                   ),
                   Directionality(
                     textDirection: TextDirection.rtl,

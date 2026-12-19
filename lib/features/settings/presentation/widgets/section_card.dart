@@ -20,8 +20,8 @@ class SectionCard extends StatelessWidget {
     final scheme = theme.colorScheme;
 
     return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: AppGlassStyle.decoration(context, radius: 24),
+      padding: const EdgeInsets.all(14),
+      decoration: AppGlassStyle.decoration(context, radius: 20),
       child: Material(
         type: MaterialType.transparency,
         child: Column(
@@ -30,30 +30,33 @@ class SectionCard extends StatelessWidget {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(9),
+                padding: const EdgeInsets.all(7),
                 decoration: BoxDecoration(
                   color: scheme.primary.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(icon, size: 19, color: scheme.primary),
+                child: Icon(icon, size: 17, color: scheme.primary),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.titleMedium?.copyWith(
+                    fontSize: 15,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 10),
           Divider(
             height: 1,
             color: scheme.outlineVariant.withValues(alpha: 0.32),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
           ...children,
         ],
       ),
